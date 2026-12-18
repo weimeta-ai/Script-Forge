@@ -1,7 +1,7 @@
 {
   "name": "drama-predict-backend",
   "version": "1.0.0",
-  "description": "短剧预测系统后端 - 3 阶段流水线（导入→分析→导出）",
+  "description": "WeiTV 唯元剧创智能体 后端 - 3 阶段流水线（导入→分析→导出）",
   "type": "module",
   "packageManager": "pnpm@11.3.0",
   "scripts": {

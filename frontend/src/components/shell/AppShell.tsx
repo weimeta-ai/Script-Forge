@@ -117,14 +117,18 @@ export function AppShell({
 				<PageBackground decorLevel={decorLevel} watermark={watermark} />
 			)}
 
-			<button
-				type="button"
-				className={styles.menuBtn}
-				onClick={() => setMenuOpen(true)}
-				aria-label="打开菜单"
-			>
-				<Menu strokeWidth={2} />
-			</button>
+			<div className={styles.mobileBar}>
+				<button
+					type="button"
+					className={styles.menuBtn}
+					onClick={() => setMenuOpen(true)}
+					aria-label="打开菜单"
+				>
+					<Menu strokeWidth={2} />
+				</button>
+				<img src="/weitv.svg" width="92" height="20" alt="WeiTV" />
+				<span>唯元剧创智能体</span>
+			</div>
 
 			{enableHud ? (
 				<HudFrame

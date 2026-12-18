@@ -177,20 +177,20 @@ function buildHtml(input: PdfInput): string {
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
-  <title>${escapeHtml(title)} · 短剧商业潜力评估报告</title>
+  <title>${escapeHtml(title)} · 短剧商业潜力评估报告 · WeiTV</title>
   <style>
     * { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
-      font-family: "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+      font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
       color: #101015;
       line-height: 1.7;
       font-size: 14px;
       background: #ffffff;
     }
 
-    /* ===== 唯元剧创水印（fixed：每页重复，斜向平铺） ===== */
+    /* ===== WeiTV 水印（fixed：每页重复，斜向平铺） ===== */
     .watermark-layer {
       position: fixed;
       top: 0; left: 0; right: 0; bottom: 0;
@@ -205,7 +205,7 @@ function buildHtml(input: PdfInput): string {
       transform: rotate(-28deg);
     }
     .watermark-cell span {
-      font-family: "Noto Serif SC", serif;
+      font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
       font-size: 38px; font-weight: 700;
       letter-spacing: 0.18em;
       color: rgba(96, 75, 255, 0.06);
@@ -264,7 +264,7 @@ function buildHtml(input: PdfInput): string {
       margin: 0 0 10px 0; color: #101015;
     }
     .hero-subtitle {
-      font-family: "Noto Serif SC", serif;
+      font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
       font-size: 20px; color: #604bff;
       margin-bottom: 6px;
     }
@@ -298,7 +298,7 @@ function buildHtml(input: PdfInput): string {
     }
     .score-card-watermark {
       position: absolute; right: -18px; bottom: -34px;
-      font-family: "Noto Serif SC", Georgia, serif;
+      font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
       font-size: 160px; font-weight: 800; line-height: 1;
       letter-spacing: -0.08em;
       pointer-events: none; user-select: none; z-index: 0;
@@ -338,7 +338,7 @@ function buildHtml(input: PdfInput): string {
       width: 8px; height: 8px; border-radius: 50%;
     }
     .grade-badge-text {
-      font-family: "Noto Serif SC", serif;
+      font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
       font-size: 22px; font-weight: 700;
       letter-spacing: 0.02em;
     }
@@ -448,7 +448,7 @@ function buildHtml(input: PdfInput): string {
       background: rgba(96,75,255,0.04);
     }
     .disclaimer p {
-      font-family: "Noto Serif SC", serif;
+      font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
       font-style: italic;
       color: #604bff; font-size: 14px;
       margin: 0;

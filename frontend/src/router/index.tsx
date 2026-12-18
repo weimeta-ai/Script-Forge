@@ -32,7 +32,7 @@ import Users from '../views/admin/Users';
 // 用 Outlet 让路由表声明式包裹，避免每个页面单独 import AppShell
 // -----------------------------------------------------------------------------
 function AppLayout() {
-	const topItems: BarItem[] = [{ label: '工作区', value: '短剧预测' }];
+	const topItems: BarItem[] = [{ label: '工作区', value: 'WeiTV 唯元剧创智能体' }];
 	return (
 		<AppShell
 			decorLevel="L2"

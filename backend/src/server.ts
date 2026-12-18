@@ -38,7 +38,7 @@ const server = serve(
         env: env.NODE_ENV,
         corsOrigin: env.CORS_ORIGIN,
       },
-      `🚀 短剧预测后端服务已启动 → http://localhost:${info.port}`
+      `🚀 WeiTV 唯元剧创智能体后端服务已启动 → http://localhost:${info.port}`
     )
     logger.info(`📋 健康检查 → http://localhost:${info.port}/health`)
   }
