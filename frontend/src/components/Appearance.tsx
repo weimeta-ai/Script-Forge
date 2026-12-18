@@ -37,8 +37,8 @@ export function BrandMark({ width, compact = false }: { width: number; compact?:
 		<span className={compact ? 'brand-frame brand-symbol' : 'brand-frame'}
 			style={{ width }} role="img" aria-label="WeiScript" title="WeiScript 唯元剧创智能体">
 			{compact ? <i /> : <>
-				<img className="brand-light" src="/weiscript.svg" alt="" />
-				<img className="brand-dark" src="/weiscript-dark.svg" alt="" />
+				<img className="brand-light" src="/weiscript-dark.svg" alt="" />
+				<img className="brand-dark" src="/weiscript.svg" alt="" />
 			</>}
 		</span>
 	);

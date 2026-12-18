@@ -1,27 +1,30 @@
+/* 字标底框始终与页面反色，折叠图标沿用对应字标的紫色。 */
 .brand-frame {
+	--brand-accent: #9184ff;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	max-width: 100%;
 	padding: .46em .72em;
-	border: 1px solid #0a0a0e24;
+	border: 1px solid #050506;
 	border-radius: 9px;
-	background: linear-gradient(#fff, #f8f8fb);
+	background: linear-gradient(#131318, #050506);
 	box-shadow: 0 1px 2px #12122508;
 }
 .brand-frame img {width: 100%; aspect-ratio: 232 / 31; height: auto}
 .brand-frame .brand-dark, .dark .brand-frame .brand-light {display: none}
 .dark .brand-frame .brand-dark {display: block}
 .dark .brand-frame {
-	background: linear-gradient(#131318, #050506);
-	border-color: #ffffff38;
+	--brand-accent: #604bff;
+	background: linear-gradient(#fff, #f8f8fb);
+	border-color: #fff;
 }
 .brand-symbol {padding: 0; height: 34px}
 .brand-symbol i {
 	width: 8px;
 	height: 21px;
 	transform: skewX(-18deg);
-	background: linear-gradient(var(--color-primary) 18%, transparent 18% 28%, var(--color-primary) 28%);
+	background: linear-gradient(var(--brand-accent) 18%, transparent 18% 28%, var(--brand-accent) 28%);
 }
 .auth-surface {background: var(--color-surface)}
 .theme-switch, .theme-cycle {

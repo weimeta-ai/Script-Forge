@@ -2,7 +2,9 @@
 
 [完整项目启动与初始化](../README.md) · [生产部署](../DEPLOY.md)
 
-[浅色字标](public/weiscript.svg) 和 [深色字标](public/weiscript-dark.svg) 随主题切换。[外观组件](src/components/Appearance.tsx) 负责切换入口和字标边框，配色与字体在 [index.css](src/index.css) 中定义。单独运行前端需要连接已初始化的后端才能登录。
+浅色页面使用黑底框配[白色字标](public/weiscript-dark.svg)，深色页面使用白底框配[黑色字标](public/weiscript.svg)。[外观组件](src/components/Appearance.tsx) 负责切换入口和字标边框，配色与字体在 [index.css](src/index.css) 中定义。单独运行前端需要连接已初始化的后端才能登录。
+
+![WeiScript 字标：左侧浅色页面，右侧深色页面](../docs/images/weiscript-brand-themes.png)
 
 ## React + TypeScript + Vite
 
