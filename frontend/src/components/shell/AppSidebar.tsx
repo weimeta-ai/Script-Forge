@@ -75,7 +75,7 @@ export function AppSidebar({
 					<img src="/favicon.svg" width="32" height="32" alt="WeiScript" title="WeiScript 唯元剧创智能体" />
 				) : (
 					<div className={styles.brandText}>
-						<img src="/weiscript.svg" width="170" height="22" alt="WeiScript" />
+						<img src="/weiscript.svg" width="150" height="20" alt="WeiScript" />
 						<span className={styles.brandName}>唯元剧创智能体</span>
 					</div>
 				)}

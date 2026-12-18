@@ -83,7 +83,7 @@ const MODES: { key: Mode; label: string }[] = [
 
 // === 样式常量（避免重复构造对象） ===
 const cardCinemaStyle: CSSProperties = {
-	border: '1px solid rgba(96,75,255,0.2)',
+	border: '1px solid #e6e6ee',
 	background:
 		'rgba(255,255,255,0.92)',
 	boxShadow: '0 4px 20px rgba(84,84,97,0.06)'
@@ -604,24 +604,24 @@ export default function UploadPage() {
 		<div
 			style={{
 				position: 'relative',
-				padding: '32px 28px',
+				padding: '4px 0',
 				minHeight: 'calc(100vh - 72px)'
 			}}
 		>
 			<PageBackground decorLevel="L2" />
 
 			<div
-				className="mx-auto w-full max-w-[80vw]"
+				className="mx-auto w-full max-w-[1440px]"
 				style={{ position: 'relative', zIndex: 1 }}
 			>
 				{/* Hero */}
 				<div
 					style={{
-						...cardCinemaStyle,
+						
 						display: 'flex',
 						flexDirection: 'column',
 						gap: 12,
-						padding: 28,
+						padding: 0,
 						borderRadius: 14,
 						marginBottom: 24,
 						position: 'relative',
@@ -633,7 +633,7 @@ export default function UploadPage() {
 							className="font-serif"
 							style={{
 								margin: 0,
-								fontSize: 'clamp(28px, 3vw, 40px)',
+								fontSize: 'clamp(26px, 3vw, 34px)',
 								fontWeight: 600,
 								lineHeight: 1.1,
 								letterSpacing: '-0.02em',
@@ -653,8 +653,7 @@ export default function UploadPage() {
 							lineHeight: 1.7
 						}}
 					>
-						支持 txt、pdf、docx、md。单文件 ≤ 20MB，粘贴文本 ≤ 50
-						万字
+						支持 TXT、PDF、DOCX 和 Markdown，单文件不超过 20 MB。粘贴文本上限 50 万字。
 					</p>
 				</div>
 

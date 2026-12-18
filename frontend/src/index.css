@@ -236,10 +236,10 @@ button:disabled,
 	font-family: var(--font-mono);
 }
 
-/* 衬线斜体小字标签（章节小标） */
+/* 章节标签 */
 .eyebrow {
-	font-family: var(--font-serif);
-	font-style: italic;
+	font-family: var(--font-sans);
+	font-weight: 600;
 	font-size: 12px;
 	letter-spacing: 0.18em;
 	text-transform: uppercase;

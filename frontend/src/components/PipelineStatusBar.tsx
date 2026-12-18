@@ -104,15 +104,15 @@ function FullBar({
 				position: 'sticky',
 				top: 0,
 				zIndex: 40,
-				marginBottom: 20,
-				padding: '14px 22px',
+				marginBottom: 0,
+				padding: '12px 14px',
 				borderRadius: 14,
 				background: 'rgba(255,255,255,0.96)',
 				border: '1px solid rgba(96,75,255,0.12)',
-				boxShadow: '0 6px 24px rgba(84,84,97,0.08)',
+				boxShadow: '0 3px 10px rgba(30,25,73,0.025)',
 				display: 'flex',
 				alignItems: 'center',
-				gap: 22,
+				gap: 14,
 				flexWrap: 'wrap',
 			}}
 		>
@@ -125,7 +125,7 @@ function FullBar({
 					textTransform: 'uppercase',
 				}}
 			>
-				Pipeline
+				评估流程
 			</div>
 
 			{/* 圆点 + 连线 */}
@@ -134,8 +134,7 @@ function FullBar({
 					display: 'flex',
 					alignItems: 'center',
 					gap: 0,
-					flex: '1 1 auto',
-					minWidth: 280,
+					flex: '0 1 auto',
 				}}
 			>
 				{PHASE_ORDER.map((phase, idx) => {
@@ -194,6 +193,8 @@ function FullBar({
 			<div
 				style={{
 					display: 'inline-flex',
+					marginLeft: 'auto',
+					flexWrap: 'wrap',
 					alignItems: 'center',
 					gap: 10,
 				}}

@@ -30,12 +30,12 @@ export function AuthFormCard({ eyebrow, title, subtitle, children }: AuthFormCar
 				justifyContent: 'center',
 			}}
 		>
-			<div className="flex flex-col">
+			<div className="mx-auto flex w-full max-w-[380px] flex-col">
 				{/* 头部：Logo + 标题 */}
-				<div className="mb-8 text-center">
+				<div className="mb-9 text-center">
 
-					<img className="mx-auto mb-3" src="/weiscript.svg" width="220" height="28" alt="WeiScript" />
-					<div className="mb-6 text-sm font-semibold tracking-wider">{eyebrow}</div>
+					<img className="mx-auto mb-3" src="/weiscript.svg" width="184" height="25" alt="WeiScript" />
+					<div className="mb-10 text-sm font-semibold tracking-wider">{eyebrow}</div>
 					<h2
 						className="font-serif text-[30px] font-bold"
 						style={{

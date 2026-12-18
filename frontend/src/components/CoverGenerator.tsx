@@ -16,6 +16,7 @@
 //   - 100%  收到 cover_done
 // =============================================================================
 
+import { createPortal } from 'react-dom'
 import { useQueryClient } from '@tanstack/react-query'
 import {
 	AlertCircle,
@@ -330,7 +331,7 @@ export function CoverGenerator({
 	const showEmptyCTA =
 		stage === 'idle' && candidates.length === 0 && !triggerMutation.isPending
 
-	return (
+	return createPortal(
 		<div
 			role="dialog"
 			aria-modal="true"
@@ -344,7 +345,7 @@ export function CoverGenerator({
 				alignItems: 'center',
 				justifyContent: 'center',
 				padding: 24,
-				background: 'rgba(16,16,21,0.78)',
+				background: 'rgba(16,16,33,0.60)',
 				animation: 'fade-up 240ms ease both'
 			}}
 		>
@@ -892,6 +893,7 @@ export function CoverGenerator({
 					script: {scriptId.slice(0, 8)}…
 				</div>
 			</div>
-		</div>
+		</div>,
+		document.body
 	)
 }

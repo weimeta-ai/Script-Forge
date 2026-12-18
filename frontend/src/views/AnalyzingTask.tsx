@@ -1,4 +1,4 @@
-// 分析进度页（p00 同款：8 节点纵向卡片 + timeline + 完成自动跳转）
+// 分析进度页：阶段列表、过程记录和报告跳转
 // -----------------------------------------------------------------------------
 // 路由：/analyzing-task/:taskId?scriptId=xxx
 // 数据：useTaskStatus（8 节点分析）
@@ -7,8 +7,8 @@
 //   - task.status === 'error' → 显示错误，提供返回上传页按钮
 // =============================================================================
 
-import { Loader2 } from 'lucide-react'
-import { motion } from 'motion/react'
+import './workspace.css'
+import { Check, CircleAlert, Loader2 } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import {
@@ -20,12 +20,7 @@ import {
 } from '../api/scripts'
 import { creditKeys, useMyBalance } from '../api/credit'
 import { AnimatedProgress } from '../components/AnimatedProgress'
-import {
-	MagnifierBookAnimation,
-	type BookAnimStatus
-} from '../components/MagnifierBookAnimation'
 import { PageBackground } from '../components/shell'
-import { easeSnappy } from '../lib/animations'
 import { fmtCredits } from '../lib/credit-tx-display'
 import { ANALYSIS_NODES } from '../lib/nodes'
 import { useQueryClient } from '@tanstack/react-query'
@@ -261,26 +256,15 @@ export default function AnalyzingTaskPage() {
 					: '查询失败'
 				: null
 
-	// 放大镜动画状态：由 task.status 推导
-	const animStatus: BookAnimStatus =
-		task?.status === 'done'
-			? 'done'
-			: task?.status === 'error'
-				? 'error'
-				: task?.status === 'canceled'
-					? 'canceled'
-					: 'running'
-
-	// Hero 文案
-	const heroTitle = '正在生成商业分析报告'
-	const heroTag = '多维度智能算法'
-	const heroDesc =
-		'当前进度直接绑定真实分析节点事件。你现在看到的不是假动画，而是输入整理、知识库推理、结果收束这几步的真实推进。'
+	const stopped = task?.status === 'canceled'
+	const failed = task?.status === 'error' || Boolean(error)
+	const live = !failed && (task?.status === 'running' || task?.status === 'pending')
+	const heading = failed ? '分析异常' : stopped ? '分析已停止' : task?.status === 'done' ? '评估报告已生成' : '正在分析剧本'
 
 	return (
 		<div
 			style={{
-				padding: '32px 24px',
+				padding: '0 0 32px',
 				minHeight: 'calc(100vh - 72px)',
 				position: 'relative',
 				zIndex: 1
@@ -291,309 +275,43 @@ export default function AnalyzingTaskPage() {
 				className="mx-auto flex w-full max-w-[1480px] flex-col gap-6"
 				style={{ position: 'relative', zIndex: 1 }}
 			>
-				{/* Hero 区 */}
-				<section
-					className="panel grid gap-[18px] grid-cols-1 lg:grid-cols-[minmax(0,1.6fr)_minmax(280px,0.8fr)]"
-					style={{ padding: '22px 24px' }}
-				>
-					<div
-						className="panel-paper-soft"
-						style={{
-							padding: '18px 18px 16px',
-							display: 'grid',
-							gap: '14px',
-							alignContent: 'start'
-						}}
-					>
-						<div className="eyebrow mb-3">分析会话</div>
-						<div className="mb-3 flex flex-wrap items-end gap-3">
-							<h1
-								className="font-serif font-bold"
-								style={{
-									fontSize: 'clamp(24px, 3vw, 34px)',
-									color: 'var(--color-text)',
-									lineHeight: 1.08,
-									letterSpacing: '-0.02em'
-								}}
-							>
-								{heroTitle}
-							</h1>
-							<span
-								className="rounded-full px-3 py-1 text-[11px] font-sans"
-								style={{
-									color: 'var(--color-primary)',
-									background: 'rgba(96,75,255,0.08)',
-									border: '1px solid rgba(96,75,255,0.14)'
-								}}
-							>
-								{heroTag}
-							</span>
-						</div>
-						{/* <p
-							className="max-w-[760px] font-sans text-sm"
-							style={{ color: 'var(--color-text-muted)', lineHeight: 1.8 }}
-						>
-							{heroDesc}
-						</p> */}
-
-						<div
-							className="mt-5 flex flex-wrap items-center gap-3 font-sans text-xs"
-							style={{ color: 'var(--color-text-muted)' }}
-						>
-							<span
-								className="rounded-full px-3 py-1"
-								style={{
-									background: 'rgba(255,255,255,0.74)',
-									border: '1px solid rgba(84,84,97,0.08)'
-								}}
-							>
-								当前阶段：
-								{currentNode
-									? `0${currentNodeIndex + 1}. ${currentNode.name
-									}`
-									: task?.status === 'done'
-										? '报告已生成'
-										: '等待任务启动'}
-							</span>
-							{/* p00 同款：显示当前文件名（让用户知道在分析哪个剧本） */}
-							<span
-								className="rounded-full px-3 py-1"
-								style={{
-									background: 'rgba(255,255,255,0.74)',
-									border: '1px solid rgba(84,84,97,0.08)'
-								}}
-							>
-								当前文件：
-								{task?.fileName ??
-									`task-${taskId?.slice(0, 8)}.txt`}
-							</span>
-						</div>
-
-						{/* 进度条 */}
-						<div className="mt-6">
-							<div
-								className="mb-3 flex items-center justify-between font-sans text-xs"
-								style={{ color: 'var(--color-text-muted)' }}
-							>
-								<span className="inline-flex items-center gap-2">
-									{task?.status !== 'done' &&
-										task?.status !== 'error' &&
-										task?.status !== 'canceled' && (
-											<Loader2
-												style={{
-													width: 14,
-													height: 14,
-													animation:
-														'spin 1s linear infinite',
-													color: 'var(--color-primary)'
-												}}
-											/>
-										)}
-									报告生成进度
-								</span>
-								<AnimatedProgress.Label value={overall} />
-							</div>
-							<AnimatedProgress
-								value={overall}
-								height={10}
-								showShimmer
-								showStripes
-								showEdgeGlow
-								style={{
-									background: 'rgba(84,84,97,0.10)',
-									border: '1px solid rgba(84,84,97,0.08)'
-								}}
-							/>
-							{/* 停止按钮：running/pending 显示 */}
-							{(task?.status === 'running' ||
-								task?.status === 'pending') && (
-									<div className="mt-4 text-right">
-										<button
-											type="button"
-											onClick={handleStop}
-											disabled={stopMutation.isPending}
-											className="font-sans text-sm underline"
-											style={{ color: 'var(--color-primary-hover)' }}
-										>
-											{stopMutation.isPending
-												? '停止中…'
-												: '停止分析'}
-										</button>
-									</div>
-								)}
-						</div>
+				<section className="ws-run">
+					<div className="ws-run-head">
+						<span>剧本评估　/　{task?.fileName ?? taskId?.slice(0, 8)}</span>
+						{live && <button type="button" onClick={handleStop} disabled={stopMutation.isPending}>
+							{stopMutation.isPending ? '停止中…' : '停止分析'}
+						</button>}
 					</div>
-
-					<div
-						className="panel-paper-soft"
-						style={{
-							padding: '14px 16px',
-							display: 'flex',
-							flexDirection: 'column',
-							gap: '10px'
-						}}
-					>
-						<div className="eyebrow mb-3">进行中...</div>
-						{/* 维度标签云：8 个分析维度铺开，按状态着色 */}
-						<div
-								style={{
-									display: 'flex',
-									flexWrap: 'wrap',
-									gap: 4,
-									justifyContent: 'center'
-								}}
-							>
-								{nodeStateList.map((node) => {
-									const isDone = node.status === 'done'
-									const isRunning = node.status === 'running'
-									const isError = node.status === 'error'
-									return (
-										<motion.span
-											key={node.id}
-											initial={false}
-											animate={{
-												opacity: isRunning
-													? 1
-													: isDone
-														? 0.85
-														: isError
-															? 0.9
-															: 0.5,
-												scale: isRunning ? 1.04 : 1
-											}}
-											transition={{
-												duration: 0.25,
-												ease: easeSnappy
-											}}
-											style={{
-												padding: '3px 9px',
-												fontSize: 10.5,
-												borderRadius: 10,
-												fontWeight: 500,
-												whiteSpace: 'nowrap',
-												background: isRunning
-													? 'var(--color-primary)'
-													: isDone
-														? 'rgba(96,75,255,0.10)'
-														: isError
-															? 'rgba(96,75,255,0.06)'
-															: 'rgba(84,84,97,0.04)',
-												color: isRunning
-													? '#fff'
-													: isDone
-														? 'var(--color-primary)'
-														: isError
-															? 'var(--color-primary)'
-															: 'var(--color-text-subtle)',
-												border: `1px solid ${isRunning
-													? 'var(--color-primary)'
-													: isDone
-														? 'rgba(96,75,255,0.22)'
-														: isError
-															? 'rgba(96,75,255,0.20)'
-															: 'rgba(84,84,97,0.08)'
-													}`,
-												boxShadow: isRunning
-													? '0 0 0 3px rgba(96,75,255,0.12)'
-													: 'none'
-											}}
-										>
-											{node.name}
-										</motion.span>
-									)
-								})}
-							</div>
-
-						{/* 当前阶段动画：放大镜翻书 */}
-						<div
-							style={{
-								display: 'flex',
-								justifyContent: 'center',
-								alignItems: 'center',
-								padding: '2px 0 4px'
-							}}
-						>
-							<div style={{ width: 170, maxWidth: '100%' }}>
-								<MagnifierBookAnimation status={animStatus} />
-							</div>
-						</div>
-
-
-						<div
-							style={{
-								height: 1,
-								background:
-									'rgba(84,84,97,0.08)'
-							}}
-						/>
-						<div className="grid grid-cols-3 gap-2">
-							<MetricCard
-								label="已完成节点"
-								value={`${finishedCount}/8`}
-							/>
-							<MetricCard label="已耗时" value={`${mm}:${ss}`} />
-							<MetricCard
-								label="当前状态"
-								value={
-									task?.status === 'done'
-										? '完成'
-										: task?.status === 'error'
-											? '异常'
-											: '分析中'
-								}
-							/>
-						</div>
-
+					<div className="ws-run-main">
+						<h1>{heading}</h1>
+						<strong><AnimatedProgress.Label value={overall} /></strong>
+					</div>
+					<AnimatedProgress value={overall} height={7} showShimmer={live} showStripes={false} showEdgeGlow={false} isError={failed} style={{ background:'rgba(255,255,255,.2)' }} />
+					<div className="ws-run-foot">
+						<span>{live && currentNode ? `0${currentNodeIndex + 1}　${currentNode.name}` : `共 ${nodeStateList.length} 个阶段`}</span>
+						<span>已完成 {finishedCount} / {nodeStateList.length}　 ·　 用时 {mm}:{ss}</span>
 					</div>
 				</section>
-
-				{/* 节点卡片 + Timeline（8 节点）*/}
-				<section className="grid gap-[22px] grid-cols-1 lg:grid-cols-[minmax(0,1.65fr)_minmax(280px,0.75fr)]">
-					<div className="panel" style={{ padding: '20px' }}>
-						<div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-							<div>
-								<div className="eyebrow mb-2">工作阶段</div>
-								<div
-									className="font-serif text-2xl font-bold"
-									style={{ color: 'var(--color-text)' }}
-								>
-									分析阶段
-								</div>
-							</div>
-							<div
-								className="font-sans text-xs"
-								style={{ color: 'var(--color-text-muted)' }}
-							>
-								{`已完成 ${finishedCount} / 8，当前结果会持续写入最终报告`}
-							</div>
-						</div>
-
-						<div className="flex flex-col">
-								{nodeStateList.map((node, index) => (
-									<NodeCard
-										key={node.id}
-										node={node}
-										isLast={
-											index === nodeStateList.length - 1
-										}
-									/>
-								))}
-							</div>
+				<section className="review-columns">
+					<div className="ws-sheet ws-steps">
+						<h2>分析阶段</h2>
+						{nodeStateList.map((node, index) => (
+							<NodeCard key={node.id} node={node} index={index} stopped={stopped} />
+						))}
 					</div>
-
 					<aside
-						className="panel-paper-soft"
+						className="ws-sheet"
 						style={{
 							padding: '20px',
 							alignSelf: 'start',
-							height: 'clamp(420px, 60vh, 640px)',
+							maxHeight: 'clamp(420px, 60vh, 640px)',
 							display: 'flex',
 							flexDirection: 'column'
 						}}
 					>
-						<div className="eyebrow mb-2">实时记录</div>
+
 						<div
-							className="mb-4 font-serif text-2xl font-bold"
+							className="mb-6 text-lg font-semibold"
 							style={{ color: 'var(--color-text)' }}
 						>
 							过程记录
@@ -603,7 +321,7 @@ export default function AnalyzingTaskPage() {
 							ref={recordListRef}
 							className="flex flex-col"
 							style={{
-								flex: 1,
+								flex: '1 1 auto',
 								minHeight: 0,
 								overflowY: 'auto',
 								paddingRight: '4px'
@@ -744,96 +462,18 @@ export default function AnalyzingTaskPage() {
 	)
 }
 
-function NodeCard({
-	node,
-	isLast
-}: {
-	node: NodeViewState
-	isLast: boolean
-}) {
-	const isRunning = node.status === 'running'
-	const isDone = node.status === 'done'
-	const isError = node.status === 'error'
-
+function NodeCard({node, index, stopped}: {node: NodeViewState; index: number; stopped: boolean}) {
+	const state = stopped && node.status !== 'done' ? 'canceled' : node.status
 	return (
-		<motion.div
-			whileHover={{ y: -2 }}
-			transition={{ duration: 0.22, ease: easeSnappy }}
-			style={{
-				padding: '12px 16px 14px',
-				borderRadius: '14px',
-				border: isRunning
-					? '1px solid rgba(96,75,255,0.14)'
-					: isDone
-						? '1px solid rgba(96,75,255,0.14)'
-						: isError
-							? '1px solid rgba(196,49,64,0.24)'
-							: '1px solid rgba(84,84,97,0.10)',
-				background: 'var(--color-surface)',
-				boxShadow: 'none',
-				marginBottom: isLast ? 0 : 12
-			}}
-		>
-			<div className="flex flex-wrap items-center gap-3">
-				<div
-					className="font-serif text-lg font-bold"
-					style={{ color: 'var(--color-text)' }}
-				>
-					{node.name}
-				</div>
-				<span
-					className="rounded-full px-2.5 py-1 text-[11px] font-sans"
-					style={{
-						color:
-							isError ? 'var(--color-danger)' : isRunning || isDone
-								? 'var(--color-primary)'
-								: 'var(--color-text-subtle)',
-						background:
-							isError ? 'rgba(196,49,64,0.08)' : isDone || isRunning
-								? 'rgba(96,75,255,0.08)'
-								: 'rgba(84,84,97,0.06)'
-					}}
-				>
-					{isError
-						? '异常'
-						: isDone
-							? '已完成'
-							: isRunning
-								? '分析中'
-								: '等待中'}
-				</span>
-				<div
-					className="ml-auto font-mono text-sm"
-					style={{
-						color: isRunning || isDone ? 'var(--color-primary)' : 'var(--color-text-subtle)'
-					}}
-				>
-					<AnimatedProgress.Label value={node.progress} />
-				</div>
+		<div className="ws-step" data-state={state}>
+			<span>{state === 'done' ? <Check size={15} /> : state === 'error' ? <CircleAlert size={16} /> : String(index+1).padStart(2,'0')}</span>
+			<div>
+				<b>{node.name}</b>
+				<p>{node.lastMessage && state !== 'done' ? summarizeNodeMessage(node.lastMessage) : node.desc}</p>
 			</div>
-			<div
-				className="mt-1 mb-2 font-sans text-xs"
-				style={{ color: 'var(--color-text-subtle)' }}
-			>
-				{node.en} · {node.desc}
-			</div>
-			<AnimatedProgress
-				value={node.progress}
-				height={6}
-				showShimmer
-				showStripes={false}
-				showEdgeGlow={false}
-				isError={isError}
-			/>
-			<div
-				className="mt-2 font-sans text-xs"
-				style={{ color: 'var(--color-text-muted)', lineHeight: 1.6 }}
-			>
-				{node.lastMessage
-					? summarizeNodeMessage(node.lastMessage)
-					: '等待进入该阶段'}
-			</div>
-		</motion.div>
+			<small>{state === 'running' ? <><Loader2 className="animate-spin" size={14} />分析中 {node.progress}%</> :
+				state === 'done' ? '已完成' : state === 'error' ? '异常' : state === 'canceled' ? '已停止' : '等待中'}</small>
+		</div>
 	)
 }
 
@@ -925,32 +565,6 @@ function TimelineCard({
 				>
 					{item.message}
 				</div>
-			</div>
-		</div>
-	)
-}
-
-function MetricCard({ label, value }: { label: string; value: string }) {
-	return (
-		<div
-			style={{
-				padding: '12px 8px',
-				borderRadius: '12px',
-				background: 'var(--color-surface)',
-				border: '1px solid rgba(84,84,97,0.08)'
-			}}
-		>
-			<div
-				className="font-sans text-[11px]"
-				style={{ color: 'var(--color-text-subtle)', marginBottom: '6px' }}
-			>
-				{label}
-			</div>
-			<div
-				className="font-sans text-[18px] font-bold leading-none"
-				style={{ color: 'var(--color-text)' }}
-			>
-				{value}
 			</div>
 		</div>
 	)

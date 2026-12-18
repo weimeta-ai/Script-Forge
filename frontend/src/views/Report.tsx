@@ -1,4 +1,4 @@
-// 报告页（p00 同款：完整 markdown 报告 + Hero 大分数卡 + 右侧 TOC 侧栏 + PDF 下载）
+// 报告页：封面、评分、章节导航与 PDF 下载
 // -----------------------------------------------------------------------------
 // 路由：/report/:id  （id 是 scriptId）
 // 数据：useReport(id) → GET /scripts/:id/report
@@ -6,6 +6,7 @@
 // TOC：本页面实现（h1-h3 抽取 + 滚动联动 + activeId 高亮）
 // =============================================================================
 
+import './workspace.css';
 import DOMPurify from 'dompurify';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
@@ -191,14 +192,14 @@ export default function ReportPage() {
 	return (
 		<div
 			style={{
-				padding: '24px 24px 32px',
+				padding: '0 0 32px',
 				position: 'relative',
 				zIndex: 1,
 			}}
 		>
 			<PageBackground decorLevel="L2" />
 			<div
-				className="mx-auto w-full max-w-[1480px]"
+				className="review-page mx-auto w-full max-w-[1480px]"
 				style={{
 					display: 'flex',
 					flexDirection: 'column',
@@ -227,447 +228,45 @@ export default function ReportPage() {
 					onClose={() => setCoverOpen(false)}
 				/>
 
-				{/* ========== Hero panel（始终显示）========== */}
-				<section
-					className="panel-paper"
-					style={{ padding: '36px 40px' }}
-				>
-					<div
-						style={{
-							paddingBottom: 28,
-							marginBottom: 28,
-							borderBottom: '1px solid rgba(84,84,97,0.10)',
-						}}
-					>
-						<div className="eyebrow mb-4">报告输出</div>
-						<div
-							className="mb-6 grid items-start"
-							style={{
-								gridTemplateColumns: '240px minmax(0, 1fr)',
-								gap: '32px',
-							}}
-						>
-							{/* 剧本封面卡（点击调出 CoverGenerator 选/换封面） */}
-							<button
-								type="button"
-								onClick={() => setCoverOpen(true)}
-								aria-label={
-									isCoverGenerating
-										? '封面生成中'
-										: hasCover
-											? '更换封面'
-											: hasPendingCandidates
-												? `查看已生成的 ${coverCandidates.length} 张候选封面`
-												: '生成封面'
-								}
-								title={
-									isCoverGenerating
-										? '封面生成中，完成后可在此挑选'
-										: hasCover
-											? '点击更换封面'
-											: hasPendingCandidates
-												? '点击查看并选定封面'
-												: '点击生成封面'
-								}
-								style={{
-									flex: '0 0 auto',
-									width: 240,
-									padding: 0,
-									border: '1px solid rgba(84,84,97,0.16)',
-									borderRadius: 14,
-									overflow: 'hidden',
-									background: 'transparent',
-									cursor: 'pointer',
-									transition: 'all 240ms cubic-bezier(0.22,1,0.36,1)',
-									boxShadow: '0 6px 18px rgba(84,84,97,0.08)',
-								}}
-								onMouseEnter={(e) => {
-									e.currentTarget.style.transform = 'translateY(-2px)';
-									e.currentTarget.style.boxShadow =
-										'0 10px 26px rgba(96,75,255,0.16)';
-								}}
-								onMouseLeave={(e) => {
-									e.currentTarget.style.transform = 'translateY(0)';
-									e.currentTarget.style.boxShadow =
-										'0 6px 18px rgba(84,84,97,0.08)';
-								}}
-							>
-								<div
-									style={{
-										position: 'relative',
-										aspectRatio: '3 / 4',
-										background: previewCoverUrl
-											? '#101015'
-											: 'linear-gradient(135deg, rgba(84,84,97,0.08) 0%, rgba(96,75,255,0.05) 100%)',
-										display: 'flex',
-										alignItems: 'center',
-										justifyContent: 'center',
-									}}
-								>
-									{previewCoverUrl ? (
-										<img
-											src={previewCoverUrl}
-											alt={displayTitle}
-											onError={(e) => {
-												const img = e.currentTarget;
-												const fallback = '/drama-cover-default.svg';
-												if (img.src.endsWith(fallback)) return;
-												img.src = fallback;
-											}}
-											style={{
-												width: '100%',
-												height: '100%',
-												objectFit: 'cover',
-											}}
-										/>
-									) : (
-										<div
-											style={{
-												display: 'flex',
-												flexDirection: 'column',
-												alignItems: 'center',
-												gap: 6,
-												color: '#767683',
-											}}
-										>
-											{isCoverGenerating ? (
-												<>
-													<span
-														aria-hidden
-														style={{
-															width: 22,
-															height: 22,
-															borderRadius: '50%',
-															border: '2px solid rgba(96,75,255,0.25)',
-															borderTopColor: '#604bff',
-															animation: 'spin 0.8s linear infinite',
-														}}
-													/>
-													<span
-														className="font-sans animate-pulse"
-														style={{ fontSize: 11 }}
-													>
-														封面生成中…
-													</span>
-												</>
-											) : (
-												<>
-													<span style={{ fontSize: 24, lineHeight: 1 }}>+</span>
-													<span className="font-sans" style={{ fontSize: 11 }}>
-														生成封面
-													</span>
-												</>
-											)}
-										</div>
-									)}
-									{/* 生成中徽章：coverTask 后台运行时持续提示，完成后被待选定徽章接管 */}
-									{isCoverGenerating && (
-										<div
-											className="font-sans animate-pulse"
-											style={{
-												position: 'absolute',
-												top: 10,
-												left: 10,
-												display: 'inline-flex',
-												alignItems: 'center',
-												gap: 5,
-												padding: '4px 9px',
-												borderRadius: 999,
-												background: 'rgba(96,75,255,0.92)',
-												color: '#ffffff',
-												fontSize: 10,
-												fontWeight: 600,
-												letterSpacing: '0.04em',
-												boxShadow: '0 4px 12px rgba(96,75,255,0.32)',
-												backdropFilter: 'blur(4px)',
-											}}
-										>
-											<span
-												aria-hidden
-												style={{
-													width: 6,
-													height: 6,
-													borderRadius: '50%',
-													background: '#ffffff',
-													boxShadow: '0 0 0 3px rgba(255,255,255,0.24)',
-												}}
-											/>
-											封面生成中…
-										</div>
-									)}
-									{/* 候选待选定徽章：coverUrl 为空但已生成候选时提示用户 */}
-									{hasPendingCandidates && (
-										<div
-											className="font-sans"
-											style={{
-												position: 'absolute',
-												top: 10,
-												left: 10,
-												display: 'inline-flex',
-												alignItems: 'center',
-												gap: 5,
-												padding: '4px 9px',
-												borderRadius: 999,
-												background: 'rgba(96,75,255,0.92)',
-												color: '#ffffff',
-												fontSize: 10,
-												fontWeight: 600,
-												letterSpacing: '0.04em',
-												boxShadow: '0 4px 12px rgba(96,75,255,0.32)',
-												backdropFilter: 'blur(4px)',
-											}}
-										>
-											<span
-												aria-hidden
-												style={{
-													width: 6,
-													height: 6,
-													borderRadius: '50%',
-													background: '#ffffff',
-													boxShadow: '0 0 0 3px rgba(255,255,255,0.24)',
-												}}
-											/>
-											已生成 {coverCandidates.length} 张 · 待选定
-										</div>
-									)}
-									{/* 底部 hover 提示条 */}
-									<div
-										style={{
-											position: 'absolute',
-											left: 0,
-											right: 0,
-											bottom: 0,
-											padding: '14px 8px 6px',
-											background:
-												'linear-gradient(180deg, rgba(16,16,21,0) 0%, rgba(16,16,21,0.6) 100%)',
-											color: '#ffffff',
-											fontSize: 10,
-											textAlign: 'center',
-											letterSpacing: '0.04em',
-											opacity: 0.85,
-										}}
-										className="font-sans"
-									>
-										{hasCover
-											? '点击更换'
-											: hasPendingCandidates
-												? '点击查看并选定'
-												: '点击生成'}
-									</div>
-								</div>
-							</button>
-
-							<div
-								style={{
-									display: 'flex',
-									flexDirection: 'column',
-									gap: 24,
-									minWidth: 0,
-								}}
-							>
-								<div>
-									<h1
-										className="font-serif font-bold"
-										style={{
-											fontSize: 'clamp(34px, 4.8vw, 58px)',
-											lineHeight: 1.05,
-											color: '#101015',
-											marginBottom: '10px',
-											letterSpacing: '-0.02em',
-										}}
-									>
-										{displayTitle}
-									</h1>
-									<div
-										className="mb-4 font-serif text-xl"
-										style={{ color: '#604bff' }}
-									>
-										短剧商业潜力评估报告
-									</div>
-									<div
-										className="font-sans text-sm"
-										style={{ color: '#545461', lineHeight: 1.8 }}
-									>
-										由高阶算法生成，包含总体评分、结构判断、市场定位与可执行优化建议。
-									</div>
-								</div>
-
-								{hasScore && (
-									<div
-										style={{
-											position: 'relative',
-											width: '100%',
-											padding: '24px 28px',
-											borderRadius: '22px',
-											background:
-												'linear-gradient(160deg, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0.78) 100%)',
-											border: `1px solid ${color}22`,
-											boxShadow: `0 12px 32px rgba(84,84,97,0.08), 0 1px 0 rgba(255,255,255,0.6) inset`,
-											overflow: 'hidden',
-											isolation: 'isolate',
-											display: 'flex',
-											alignItems: 'center',
-											justifyContent: 'space-between',
-											gap: 24,
-										}}
-									>
-										{/* 顶部色带 */}
-										<span
-											aria-hidden
-											style={{
-												position: 'absolute',
-												top: 0,
-												left: 0,
-												right: 0,
-												height: 3,
-												background: `linear-gradient(90deg, ${color} 0%, ${color}88 60%, transparent 100%)`,
-											}}
-										/>
-										{/* 装饰性大字水印（grade 首字） */}
-										<span
-											aria-hidden
-											style={{
-												position: 'absolute',
-												right: -18,
-												bottom: -34,
-												fontFamily:
-													'var(--font-serif, Georgia, serif)',
-												fontSize: '160px',
-												fontWeight: 800,
-												lineHeight: 1,
-												color: `${color}0D`,
-												letterSpacing: '-0.08em',
-												pointerEvents: 'none',
-												userSelect: 'none',
-												zIndex: 0,
-											}}
-										>
-											{String(grade ?? '').charAt(0)}
-										</span>
-
-										{/* 左：综合评分 + 大分数 */}
-										<div style={{ position: 'relative', zIndex: 1 }}>
-											<div
-												className="font-sans text-[11px] uppercase"
-												style={{
-													color: '#71717e',
-													marginBottom: '8px',
-													letterSpacing: '0.18em',
-													fontWeight: 600,
-												}}
-											>
-												综合评分
-											</div>
-											<div
-												style={{
-													display: 'flex',
-													alignItems: 'flex-end',
-													gap: 6,
-												}}
-											>
-												<div
-													className="font-mono font-bold leading-none"
-													style={{
-														fontSize: 'clamp(56px, 8vw, 80px)',
-														color: color,
-														letterSpacing: '-0.06em',
-														fontVariantNumeric: 'tabular-nums',
-														textShadow: `0 2px 0 ${color}10`,
-													}}
-												>
-													{score}
-												</div>
-												<div
-													className="pb-3 font-sans"
-													style={{
-														color: '#767683',
-														fontSize: 15,
-														fontWeight: 500,
-														letterSpacing: '0.02em',
-													}}
-												>
-													/ 100
-												</div>
-											</div>
-										</div>
-
-										{/* 右：grade 徽章 + 等级说明 */}
-										<div
-											style={{
-												position: 'relative',
-												zIndex: 1,
-												display: 'flex',
-												flexDirection: 'column',
-												alignItems: 'flex-end',
-												gap: 8,
-											}}
-										>
-											<div
-												style={{
-													display: 'inline-flex',
-													alignItems: 'center',
-													gap: 8,
-													padding: '8px 16px 8px 12px',
-													borderRadius: '999px',
-													color,
-													border: `1px solid ${color}40`,
-													background: `${color}12`,
-													boxShadow: `0 1px 0 ${color}10 inset`,
-												}}
-											>
-												<span
-													aria-hidden
-													style={{
-														width: 8,
-														height: 8,
-														borderRadius: '50%',
-														background: color,
-														boxShadow: `0 0 0 3px ${color}25`,
-													}}
-												/>
-												<span
-													className="font-serif"
-													style={{
-														fontSize: 22,
-														fontWeight: 700,
-														letterSpacing: '0.02em',
-													}}
-												>
-													{grade}
-												</span>
-											</div>
-											<div
-												className="font-sans text-[11px]"
-												style={{
-													color: '#71717e',
-													letterSpacing: '0.04em',
-												}}
-											>
-												商业潜力等级
-											</div>
-										</div>
-									</div>
-								)}
+				<section className="review-hero">
+					<button type="button" className="review-cover" onClick={() => setCoverOpen(true)}
+						aria-label={isCoverGenerating ? '封面生成中' : hasCover ? '更换封面' : hasPendingCandidates ? '查看候选封面' : '生成封面'}>
+						{previewCoverUrl ? (
+							<img src={previewCoverUrl} alt={displayTitle} onError={({ currentTarget: img }) => {
+								if (!img.src.endsWith('/drama-cover-default.svg')) img.src = '/drama-cover-default.svg';
+							}} />
+						) : (
+							<div className="review-jacket">
+								<span>WEISCRIPT</span>
+								<strong>{displayTitle}</strong>
 							</div>
-						</div>
-
-						<div className="grid gap-3 md:grid-cols-4">
-							<MetaCard label="剧本名称" value={displayTitle} />
-							<MetaCard label="分析耗时" value={`${durationSec}s`} />
-							<MetaCard
-								label="结果等级"
-								value={grade ?? '未评级'}
-							/>
-							<MetaCard label="报告 ID" value={version.id} />
+						)}
+						<span>{isCoverGenerating ? '封面生成中…' : hasPendingCandidates ? `选择封面 · ${coverCandidates.length}` : hasCover ? '更换封面' : '＋ 生成封面'}</span>
+					</button>
+					<div className="review-identity">
+						<div className="ws-kicker">剧本评估报告</div>
+						<h1>{displayTitle}</h1>
+						<p>{fileName}</p>
+						<div className="review-facts">
+							<span>评估时间<b>{dateText}</b></span>
+							<span>分析耗时<b>{durationSec}{durationSec !== '—' && ' s'}</b></span>
 						</div>
 					</div>
+					{hasScore && (
+						<div className="review-rating">
+							<div className="review-dial" style={{ background: `conic-gradient(${color} ${Math.min(100, score)}%, #ecebf6 0)` }}>
+								<div><strong>{score}</strong><span>综合评分</span></div>
+							</div>
+							{grade && <div>商业潜力 <b style={{ color }}>{grade}</b></div>}
+						</div>
+					)}
 				</section>
 
 				{/* ========== 主体（报告 + 右侧 TOC）========== */}
 				<div
-					className="grid gap-6 grid-cols-1 lg:grid-cols-[minmax(0,1.45fr)_minmax(280px,320px)]"
+					className="review-columns"
 				>
-					<section className="panel" style={{ padding: '28px' }}>
+					<section className="ws-sheet review-paper">
 						<article
 							className="report-body"
 							dangerouslySetInnerHTML={{ __html: cleanHtml }}
@@ -694,14 +293,14 @@ export default function ReportPage() {
 						className="grid gap-4 self-start"
 						style={{
 							position: 'sticky',
-							top: '24px',
+							top: '90px',
 							alignContent: 'start',
 						}}
 					>
-						<div className="panel" style={{ padding: '22px' }}>
-							<div className="eyebrow mb-2">报告摘要</div>
+						<div className="ws-sheet" style={{ padding: '24px' }}>
+
 							<div
-								className="font-serif text-2xl font-bold"
+								className="text-lg font-semibold"
 								style={{ color: '#101015' }}
 							>
 								报告导航
@@ -757,17 +356,17 @@ export default function ReportPage() {
 							</nav>
 						</div>
 
-						<div className="panel" style={{ padding: '22px' }}>
-							<div className="eyebrow mb-2">知识库信息</div>
+						<div className="ws-sheet" style={{ padding: '24px' }}>
+
 							<div
-								className="font-serif text-2xl font-bold"
+								className="text-lg font-semibold"
 								style={{ color: '#101015' }}
 							>
 								分析信息
 							</div>
 							<div className="mt-5 grid gap-3">
 								<MetaCard label="脚本文件" value={fileName} />
-								<MetaCard label="剧本名称" value={displayTitle} />
+								<MetaCard label="报告 ID" value={version.id} />
 								<MetaCard
 									label="结果等级"
 									value={grade ?? '未评级'}
