@@ -19,8 +19,9 @@
 //   </AppShell>
 // -----------------------------------------------------------------------------
 
-import { useState, type ReactNode } from 'react';
+import { useState, useSyncExternalStore, type ReactNode } from 'react';
 import { Menu } from 'lucide-react';
+import { BrandMark, ThemeSwitch } from '../Appearance';
 import { PageBackground, type DecorLevel } from './PageBackground';
 import { HudFrame, type BarItem } from './HudFrame';
 import { AppSidebar } from './AppSidebar';
@@ -43,6 +44,12 @@ interface Props {
 
 const SIDEBAR_STORAGE_KEY = 'sidebar.collapsed';
 
+const mobileLayout = window.matchMedia('(max-width: 768px)');
+function subscribeLayout(listener: () => void) {
+	mobileLayout.addEventListener('change', listener);
+	return () => mobileLayout.removeEventListener('change', listener);
+}
+
 function readInitialCollapsed(): boolean {
 	if (typeof window === 'undefined') return false;
 	try {
@@ -63,6 +70,7 @@ export function AppShell({
 	showHud,
 	showBackground = true,
 }: Props) {
+	const mobile = useSyncExternalStore(subscribeLayout, () => mobileLayout.matches);
 	const [menuOpen, setMenuOpen] = useState(false);
 	const [collapsed, setCollapsed] = useState<boolean>(readInitialCollapsed);
 
@@ -86,10 +94,10 @@ export function AppShell({
 			<AppSidebar
 				open={menuOpen}
 				onClose={() => setMenuOpen(false)}
-				collapsed={collapsed}
+				collapsed={!mobile && collapsed}
 				onToggleCollapse={toggleCollapse}
 			/>
-			{menuOpen && (
+			{mobile && menuOpen && (
 				<div
 					className={styles.mask}
 					role="button"
@@ -126,8 +134,9 @@ export function AppShell({
 				>
 					<Menu strokeWidth={2} />
 				</button>
-				<img src="/weiscript.svg" width="132" height="17" alt="WeiScript" />
+				<BrandMark width={132} />
 				<span>唯元剧创智能体</span>
+				<ThemeSwitch compact />
 			</div>
 
 			{enableHud ? (

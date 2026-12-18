@@ -351,7 +351,7 @@ export default function AnalyzingTaskPage() {
 								<div
 									className="mt-5 rounded-[12px] px-4 py-3 font-sans text-sm"
 									style={{
-										color: 'rgb(22 163 74)',
+										color: 'var(--color-success)',
 										background: 'rgba(34 197 94 / 8%)',
 										border: '1px solid rgba(34 197 94 / 24%)'
 									}}
@@ -363,7 +363,7 @@ export default function AnalyzingTaskPage() {
 								<div
 									className="mt-5 rounded-[12px] px-4 py-3 font-sans text-sm"
 									style={{
-										color: 'rgb(161 98 7)',
+										color: 'var(--color-warning)',
 										background: 'rgba(234 179 8 / 8%)',
 										border: '1px solid rgba(234 179 8 / 24%)'
 									}}
@@ -487,12 +487,12 @@ function TimelineCard({
 	// 节点配色：根据 tone 区分状态
 	const nodeColor =
 		item.tone === 'error'
-			? 'var(--color-primary)'
+			? 'var(--color-danger)'
 			: item.tone === 'running'
 				? 'var(--color-primary)'
 				: item.tone === 'done'
 					? 'rgba(96,75,255,0.55)'
-					: '#767683'
+					: 'var(--color-text-subtle)'
 	const isPulsing = item.tone === 'running'
 
 	return (

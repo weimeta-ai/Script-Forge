@@ -107,7 +107,7 @@ function FullBar({
 				marginBottom: 0,
 				padding: '12px 14px',
 				borderRadius: 14,
-				background: 'rgba(255,255,255,0.96)',
+				background: 'var(--color-surface)',
 				border: '1px solid rgba(96,75,255,0.12)',
 				boxShadow: '0 3px 10px rgba(30,25,73,0.025)',
 				display: 'flex',
@@ -121,7 +121,7 @@ function FullBar({
 				style={{
 					fontSize: 11,
 					letterSpacing: '0.18em',
-					color: '#71717e',
+					color: 'var(--color-text-subtle)',
 					textTransform: 'uppercase',
 				}}
 			>
@@ -174,10 +174,10 @@ function FullBar({
 										fontSize: 13,
 										fontWeight: isCurrent ? 600 : 500,
 										color: isCurrent
-											? '#101015'
+											? 'var(--color-text)'
 											: state === 'done'
-												? '#545461'
-												: '#71717e',
+												? 'var(--color-text-muted)'
+												: 'var(--color-text-subtle)',
 									}}
 								>
 									{PHASE_LABEL[phase]}
@@ -225,7 +225,7 @@ function FullBar({
 									width: 6,
 									height: 6,
 									borderRadius: '50%',
-									background: '#604bff',
+									background: 'var(--action-fill)',
 									marginLeft: 2,
 									boxShadow: '0 0 0 3px rgba(96,75,255,0.18)',
 									animation:

@@ -13,9 +13,9 @@
 	padding: 14px 18px;
 	border-radius: 12px;
 	border: 1px solid var(--color-border);
-	background-color: rgb(255 255 255 / 92%);
+	background-color: rgb(var(--surface-rgb) / 92%);
 	box-shadow:
-		inset 0 1px 0 rgb(255 255 255 / 60%),
+		inset 0 1px 0 rgb(var(--surface-rgb) / 60%),
 		0 4px 12px -4px rgb(32 32 44 / 6%);
 	margin-bottom: 24px;
 }
@@ -95,7 +95,7 @@
 	border: 1px solid rgb(96 75 255 / 20%);
 	background:
 		radial-gradient(80% 60% at 20% 0%, rgb(104 84 255 / 10%) 0%, transparent 70%),
-		rgb(255 255 255 / 92%);
+		rgb(var(--surface-rgb) / 92%);
 	box-shadow: var(--shadow-card-hud);
 	margin-bottom: 28px;
 	position: relative;
@@ -140,7 +140,7 @@
 }
 
 .heroGradient {
-	background-image: linear-gradient(135deg, #6854ff 0%, #604bff 50%, #4934de 100%);
+	background-image: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
 	background-clip: text;
 	color: transparent;
 }
@@ -161,7 +161,7 @@
 	gap: 16px;
 	border-radius: 12px;
 	border: 1px solid var(--color-border);
-	background-color: rgb(255 255 255 / 60%);
+	background-color: rgb(var(--surface-rgb) / 60%);
 	padding: 24px;
 }
 
@@ -294,7 +294,7 @@
 	width: 100%;
 	border-radius: 8px;
 	border: 1px solid var(--color-border);
-	background-color: rgb(243 243 247 / 60%);
+	background-color: rgb(var(--field-rgb) / 60%);
 	padding: 10px 12px;
 	color: var(--color-text);
 	font-family: inherit;
@@ -360,7 +360,7 @@
 .alertBlock.alertSuccess {
 	border: 1px solid rgb(34 197 94 / 40%);
 	background-color: rgb(34 197 94 / 8%);
-	color: rgb(22 163 74);
+	color: var(--color-success);
 }
 
 .alertError svg,
@@ -396,7 +396,7 @@
 }
 
 .testBtn {
-	background-color: rgb(243 243 247 / 60%);
+	background-color: rgb(var(--field-rgb) / 60%);
 	color: var(--color-text);
 	border-color: var(--color-border);
 }
@@ -408,7 +408,7 @@
 }
 
 .saveBtn {
-	background-color: var(--color-primary);
+	background-color: var(--action-fill);
 	color: var(--color-primary-fg);
 	box-shadow:
 		inset 0 1px 0 0 rgb(255 255 255 / 20%),
@@ -446,7 +446,7 @@
 	gap: 4px;
 	border-radius: 6px;
 	border: 1px solid rgb(161 161 170 / 20%);
-	background-color: rgb(243 243 247 / 50%);
+	background-color: rgb(var(--field-rgb) / 50%);
 	padding: 10px 12px;
 }
 

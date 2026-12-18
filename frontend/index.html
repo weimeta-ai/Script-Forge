@@ -4,6 +4,17 @@
 		<meta charset="UTF-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<script>
+			// Set the initial palette before CSS and React load.
+			let preference;
+			try { preference = localStorage.getItem('weiscript-theme'); } catch {}
+			if (preference !== 'light' && preference !== 'dark') preference = 'system';
+			const root = document.documentElement;
+			root.dataset.theme = preference;
+			root.classList.toggle('dark', preference === 'dark' ||
+				(preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches));
+		</script>
+		<style>html.dark { color-scheme: dark; background-color: #101116; }</style>
 		<title>WeiScript 唯元剧创智能体</title>
 	</head>
 	<body>

@@ -83,23 +83,23 @@ const MODES: { key: Mode; label: string }[] = [
 
 // === 样式常量（避免重复构造对象） ===
 const cardCinemaStyle: CSSProperties = {
-	border: '1px solid #e6e6ee',
+	border: '1px solid var(--color-border)',
 	background:
-		'rgba(255,255,255,0.92)',
-	boxShadow: '0 4px 20px rgba(84,84,97,0.06)'
+		'var(--color-surface)',
+	boxShadow: '0 4px 20px rgb(var(--line-rgb) / 0.06)'
 }
 
 const tabActiveStyle: CSSProperties = {
 	color: '#f7f7f9',
-	background: 'var(--color-primary)',
+	background: 'var(--action-fill)',
 	border: '1px solid var(--color-primary)',
 	cursor: 'pointer'
 }
 
 const tabInactiveStyle: CSSProperties = {
 	color: 'var(--color-text-muted)',
-	background: 'rgba(84,84,97,0.06)',
-	border: '1px solid rgba(84,84,97,0.1)',
+	background: 'rgb(var(--line-rgb) / 0.06)',
+	border: '1px solid rgb(var(--line-rgb) / 0.1)',
 	cursor: 'pointer'
 }
 
@@ -706,7 +706,7 @@ export default function UploadPage() {
 
 						{/* Tab 切换（数据驱动；批量运行时禁切避免资源竞争） */}
 						<div
-							className="mb-6 flex flex-wrap items-center gap-3 font-sans text-sm"
+							className="mb-6 flex flex-wrap items-center gap-1.5 min-[370px]:gap-3 font-sans text-sm"
 							role="tablist"
 							aria-label="导入模式"
 						>
@@ -718,7 +718,7 @@ export default function UploadPage() {
 									aria-selected={mode === m.key}
 									disabled={batchRunning}
 									onClick={() => switchMode(m.key)}
-									className="rounded-full px-4 py-2 transition-colors"
+									className="rounded-full px-2 min-[370px]:px-4 py-2 transition-colors"
 									style={{
 										...(mode === m.key
 											? tabActiveStyle
@@ -745,10 +745,10 @@ export default function UploadPage() {
 									minHeight: '320px',
 									border: drag
 										? '1px solid rgba(96,75,255,0.35)'
-										: '1px dashed rgba(84,84,97,0.22)',
+										: '1px dashed rgb(var(--line-rgb) / 0.22)',
 									background: drag
 										? 'rgba(96,75,255,0.05)'
-										: 'rgba(255,255,255,0.78)',
+										: 'var(--color-surface)',
 									cursor: 'pointer'
 								}}
 								onDragOver={(e) => {
@@ -781,7 +781,7 @@ export default function UploadPage() {
 									}}
 								/>
 								<div
-									className="flex h-full flex-col items-center justify-center px-8 text-center"
+									className="flex h-full flex-col items-center justify-center px-3 min-[370px]:px-8 text-center"
 									style={{ minHeight: '320px' }}
 								>
 									<div
@@ -824,7 +824,7 @@ export default function UploadPage() {
 									) : (
 										<>
 											<div
-												className="font-serif text-3xl font-bold"
+												className="font-serif text-2xl min-[370px]:text-3xl font-bold"
 												style={{
 													color: 'var(--color-text)'
 												}}
@@ -844,7 +844,7 @@ export default function UploadPage() {
 												style={{
 													color: 'var(--color-text-subtle)',
 													background:
-														'rgba(84,84,97,0.05)'
+														'rgb(var(--line-rgb) / 0.05)'
 												}}
 											>
 												单文件 ≤ 20MB
@@ -920,10 +920,10 @@ export default function UploadPage() {
 										minHeight: '200px',
 										border: batchDrag
 											? '1px solid rgba(96,75,255,0.35)'
-											: '1px dashed rgba(84,84,97,0.22)',
+											: '1px dashed rgb(var(--line-rgb) / 0.22)',
 										background: batchDrag
 											? 'rgba(96,75,255,0.05)'
-											: 'rgba(255,255,255,0.78)',
+											: 'var(--color-surface)',
 										cursor: batchRunning
 											? 'not-allowed'
 											: 'pointer',
@@ -975,7 +975,7 @@ export default function UploadPage() {
 										}}
 									/>
 									<div
-										className="flex flex-col items-center justify-center px-8 text-center"
+										className="flex flex-col items-center justify-center px-3 min-[370px]:px-8 text-center"
 										style={{ flex: 1, minHeight: '200px' }}
 									>
 										<div
@@ -1102,7 +1102,7 @@ export default function UploadPage() {
 											<div
 												className="font-sans text-xs mt-1"
 												style={{
-													color: 'rgb(220 38 38)'
+													color: 'var(--color-danger)'
 												}}
 											>
 												本次分析将消耗{' '}
@@ -1194,7 +1194,7 @@ export default function UploadPage() {
 										<div
 											className="font-sans text-xs mt-1"
 											style={{
-												color: 'rgb(220 38 38)'
+												color: 'var(--color-danger)'
 											}}
 										>
 											本次分析将消耗{' '}
@@ -1231,7 +1231,7 @@ export default function UploadPage() {
 										role="alert"
 										className="mt-3 font-sans text-xs"
 										style={{
-											color: 'rgb(220 38 38)',
+											color: 'var(--color-danger)',
 											background: 'rgba(239 68 68 / 8%)',
 											border: '1px solid rgba(239 68 68 / 24%)',
 											borderRadius: '8px',
@@ -1325,8 +1325,8 @@ const BATCH_STATUS_MAP: Record<
 		text: '已入队',
 		spin: true
 	},
-	done: { Icon: CheckCircle2, color: '#4A7C5A', text: '已提交' },
-	error: { Icon: XCircle, color: 'var(--color-primary)', text: '失败' }
+	done: { Icon: CheckCircle2, color: 'var(--color-success)', text: '已提交' },
+	error: { Icon: XCircle, color: 'var(--color-danger)', text: '失败' }
 }
 
 export const BatchRow = memo(function BatchRow({
@@ -1355,11 +1355,11 @@ export const BatchRow = memo(function BatchRow({
 			style={{
 				padding: '10px 14px',
 				borderRadius: '12px',
-				background: 'rgba(255,255,255,0.82)',
+				background: 'var(--color-surface)',
 				border:
 					item.status === 'error'
 						? '1px solid rgba(96,75,255,0.24)'
-						: '1px solid rgba(84,84,97,0.1)'
+						: '1px solid rgb(var(--line-rgb) / 0.1)'
 			}}
 		>
 			<div className="grid items-center gap-[12px] grid-cols-[28px_minmax(0,1fr)_28px] sm:grid-cols-[28px_minmax(0,1fr)_88px_92px_28px]">
@@ -1456,7 +1456,7 @@ function InfoBlock({
 			style={{
 				padding: '16px',
 				background:
-					'linear-gradient(135deg, rgba(96,75,255,0.06) 0%, rgba(255,255,255,0.78) 100%)',
+					'linear-gradient(135deg, rgba(96,75,255,0.06) 0%, var(--color-surface) 100%)',
 				border: '1px solid rgba(96,75,255,0.18)'
 			}}
 		>
@@ -1501,8 +1501,8 @@ function ChecklistItem({ text }: { text: string }) {
 				alignItems: 'flex-start',
 				padding: '12px 14px',
 				borderRadius: '12px',
-				background: 'rgba(255,255,255,0.72)',
-				border: '1px solid rgba(84,84,97,0.08)'
+				background: 'var(--color-surface)',
+				border: '1px solid rgb(var(--line-rgb) / 0.08)'
 			}}
 		>
 			<span
@@ -1511,7 +1511,7 @@ function ChecklistItem({ text }: { text: string }) {
 					height: '8px',
 					marginTop: '7px',
 					borderRadius: '999px',
-					background: 'var(--color-primary)',
+					background: 'var(--action-fill)',
 					flexShrink: 0
 				}}
 			/>

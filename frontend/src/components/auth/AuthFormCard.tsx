@@ -7,6 +7,7 @@
 //   - children 为具体表单字段（Login/Register 各自传入）
 // =============================================================================
 
+import { BrandMark } from '../Appearance';
 import type { ReactNode } from 'react';
 
 interface AuthFormCardProps {
@@ -23,8 +24,7 @@ export function AuthFormCard({ eyebrow, title, subtitle, children }: AuthFormCar
 			style={{
 				margin: '10px',
 
-				padding: '32px 28px',
-				boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.5)',
+				padding: '68px 24px 32px',
 				display: 'flex',
 				flexDirection: 'column',
 				justifyContent: 'center',
@@ -33,8 +33,7 @@ export function AuthFormCard({ eyebrow, title, subtitle, children }: AuthFormCar
 			<div className="mx-auto flex w-full max-w-[380px] flex-col">
 				{/* 头部：Logo + 标题 */}
 				<div className="mb-9 text-center">
-
-					<img className="mx-auto mb-3" src="/weiscript.svg" width="184" height="25" alt="WeiScript" />
+					<div className="mb-3 flex justify-center"><BrandMark width={216} /></div>
 					<div className="mb-10 text-sm font-semibold tracking-wider">{eyebrow}</div>
 					<h2
 						className="font-serif text-[30px] font-bold"
@@ -62,7 +61,7 @@ export function AuthFormCard({ eyebrow, title, subtitle, children }: AuthFormCar
 					className="mt-6 flex items-center justify-between pt-5 text-[11px]"
 					style={{
 						color: 'var(--color-text-subtle)',
-						borderTop: '1px solid rgba(84,84,97,0.08)',
+						borderTop: '1px solid var(--color-border)',
 					}}
 				>
 					<span>© WeiScript 唯元剧创智能体</span>

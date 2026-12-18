@@ -25,6 +25,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useMyBalance } from '../../api/credit'
 import { fmtCredits } from '../../lib/credit-tx-display'
 import { useAuthStore } from '../../store/auth'
+import { BrandMark, ThemeSwitch } from '../Appearance'
 import styles from './AppSidebar.module.css'
 
 interface Props {
@@ -72,10 +73,10 @@ export function AppSidebar({
 			{/* 品牌 */}
 			<div className={styles.header}>
 				{collapsed ? (
-					<img src="/favicon.svg" width="32" height="32" alt="WeiScript" title="WeiScript 唯元剧创智能体" />
+					<BrandMark compact width={34} />
 				) : (
 					<div className={styles.brandText}>
-						<img src="/weiscript.svg" width="150" height="20" alt="WeiScript" />
+						<BrandMark width={166} />
 						<span className={styles.brandName}>唯元剧创智能体</span>
 					</div>
 				)}
@@ -229,6 +230,7 @@ export function AppSidebar({
 
 			{/* 用户/登出 */}
 			<div className={styles.footer}>
+				<ThemeSwitch compact={collapsed} />
 				<div
 					className={styles.creditBox}
 					title={

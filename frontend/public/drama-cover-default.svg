@@ -1,4 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 640" preserveAspectRatio="xMidYMid slice">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      #bg stop:first-child { stop-color: #302c49; }
+      #bg stop:nth-child(2) { stop-color: #242335; }
+      #bg stop:last-child { stop-color: #1b1c24; }
+      #paper stop:first-child { stop-color: #4a466e; }
+      #paper stop:last-child { stop-color: #363354; }
+      text, polygon, g g rect[fill="#282641"] { fill: #c4bdec; }
+      rect[fill="#604bff"] { fill: #b2a6ff; }
+    }
+  </style>
   <defs>
     <radialGradient id="bg" cx="0.5" cy="0.5" r="0.85">
       <stop offset="0" stop-color="#fcfcff"/>

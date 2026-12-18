@@ -123,15 +123,15 @@ export default function HistoryPage() {
 					marginBottom: 40,
 					borderRadius: '14px',
 					border: '1px solid rgba(96, 75, 255, 0.2)',
-					background: 'rgba(255, 255, 255, 0.92)',
-					boxShadow: 'rgba(84, 84, 97, 0.06) 0px 4px 20px'
+					background: 'var(--color-surface)',
+					boxShadow: 'rgb(var(--line-rgb) / 0.06) 0px 4px 20px'
 				}}>
 					<div className="eyebrow mb-3">历史分析</div>
 					<h1
 						className="font-serif font-bold mb-2"
 						style={{
 							fontSize: 'clamp(28px, 4vw, 40px)',
-							color: '#101015',
+							color: 'var(--color-text)',
 							lineHeight: 1.15,
 							letterSpacing: '-0.02em'
 						}}
@@ -140,7 +140,7 @@ export default function HistoryPage() {
 					</h1>
 					<p
 						className="font-sans text-sm mb-8"
-						style={{ color: '#545461' }}
+						style={{ color: 'var(--color-text-muted)' }}
 					>
 						所有上传过的剧本分析报告，点击进入查看完整内容。
 					</p>
@@ -164,7 +164,7 @@ export default function HistoryPage() {
 				{isLoading ? (
 					<div
 						className="font-sans text-sm"
-						style={{ color: '#545461' }}
+						style={{ color: 'var(--color-text-muted)' }}
 					>
 						正在加载…
 					</div>
@@ -175,13 +175,13 @@ export default function HistoryPage() {
 					>
 						<div
 							className="font-serif text-2xl mb-2"
-							style={{ color: '#101015' }}
+							style={{ color: 'var(--color-text)' }}
 						>
 							还没有分析记录
 						</div>
 						<p
 							className="font-sans text-sm mb-6"
-							style={{ color: '#545461' }}
+							style={{ color: 'var(--color-text-muted)' }}
 						>
 							上传你的第一个剧本。
 						</p>
@@ -248,15 +248,15 @@ function BatchToolbar(props: {
 			className="mb-6 flex items-center gap-3 flex-wrap"
 			style={{
 				padding: '10px 14px',
-				background: 'rgba(255,255,255,0.92)',
+				background: 'var(--color-surface)',
 				border: '1px solid rgba(96,75,255,0.18)',
 				borderRadius: 10,
-				boxShadow: '0 4px 16px rgba(84,84,97,0.06)'
+				boxShadow: '0 4px 16px rgb(var(--line-rgb) / 0.06)'
 			}}
 		>
 			<label
 				className="flex items-center gap-2 font-sans text-sm cursor-pointer"
-				style={{ color: '#101015' }}
+				style={{ color: 'var(--color-text)' }}
 			>
 				<input
 					type="checkbox"
@@ -265,14 +265,14 @@ function BatchToolbar(props: {
 					style={{
 						width: 16,
 						height: 16,
-						accentColor: '#604bff',
+						accentColor: 'var(--color-primary)',
 						cursor: 'pointer'
 					}}
 				/>
 				全选
 			</label>
-			<span className="font-sans text-sm" style={{ color: '#545461' }}>
-				已选 <b style={{ color: '#604bff' }}>{props.selectedCount}</b> /{' '}
+			<span className="font-sans text-sm" style={{ color: 'var(--color-text-muted)' }}>
+				已选 <b style={{ color: 'var(--color-primary)' }}>{props.selectedCount}</b> /{' '}
 				{props.total}
 			</span>
 			<div className="flex-1" />
@@ -294,7 +294,7 @@ function BatchToolbar(props: {
 					height: 32,
 					padding: '0 14px',
 					fontSize: 12.5,
-					color: '#604bff',
+					color: 'var(--color-primary)',
 					borderColor: 'rgba(96,75,255,0.4)'
 				}}
 			>
@@ -304,7 +304,7 @@ function BatchToolbar(props: {
 				type="button"
 				onClick={props.onExitSelection}
 				className="font-sans text-sm underline"
-				style={{ color: '#71717e' }}
+				style={{ color: 'var(--color-text-subtle)' }}
 			>
 				取消
 			</button>
@@ -388,10 +388,10 @@ function HistoryCard({
 		: (isCompleted || isDoneButNoScore)
 			? { text: '✓ 已完成', bg: 'rgba(70,130,90,0.92)' }
 			: isStopped
-				? { text: '⊘ 已停止', bg: 'rgba(84,84,97,0.85)' }
+				? { text: '⊘ 已停止', bg: 'rgba(84,84,97,0.9)' }
 				: isError
 					? { text: '⚠ 分析失败', bg: 'rgba(196,49,64,0.92)' }
-					: { text: '待分析', bg: 'rgba(84,84,97,0.85)' }
+					: { text: '待分析', bg: 'rgba(84,84,97,0.9)' }
 
 	// 重试：用最近任务的 mode 触发新 task，并跳到分析进度页
 	async function handleRetry(e: React.MouseEvent) {
@@ -423,13 +423,10 @@ function HistoryCard({
 		}
 	}
 
-	// 是否有真实封面：决定卡片整体配色策略
-	// Why：深色卡片+白字能适配任意海报（多数短剧海报是深色高对比）；
-	//      但浅色缺省图叠在深色卡片上视觉割裂，所以缺省场景切到浅色主题
+	// 实际海报保留深色遮罩；缺省图随页面主题换色。
 	const hasCover = Boolean(script.coverUrl)
 	const coverSrc = script.coverUrl || coverFallback
 
-	// 卡片主题 token：深色（真实封面）/ 浅色（缺省图）
 	const theme = hasCover
 		? {
 			cardBg: '#101015',
@@ -452,23 +449,23 @@ function HistoryCard({
 			secondaryBtnBorder: 'rgba(255,255,255,0.3)'
 		}
 		: {
-			cardBg: '#f5f5fa',
-			text: '#101015',
-			textSoft: 'rgba(16,16,21,0.6)',
+			cardBg: 'var(--color-surface-2)',
+			text: 'var(--color-text)',
+			textSoft: 'var(--color-text-muted)',
 			titleShadow: 'none',
 			scoreShadow: 'none',
-			chipBg: 'rgba(194,187,255,0.35)',
+			chipBg: 'var(--accent-tint)',
 			chipBorder: 'rgba(194,187,255,0.6)',
 			badgeBorder: 'rgba(255,255,255,0.45)',
 			badgeShadow: 'none',
 			overlay: 'none',
 			hoverOverlay:
-				'linear-gradient(180deg, rgba(245,245,250,0) 0%, rgba(245,245,250,0.96) 45%, rgba(245,245,250,1) 100%)',
-			hoverEyebrow: 'rgba(62,59,91,0.7)',
-			hoverText: 'rgba(16,16,21,0.88)',
-			secondaryBtnText: '#282641',
-			secondaryBtnBg: 'rgba(62,59,91,0.1)',
-			secondaryBtnBorder: 'rgba(62,59,91,0.3)'
+				'linear-gradient(180deg, transparent, rgb(var(--surface-rgb) / 96%) 45%, var(--color-surface))',
+			hoverEyebrow: 'var(--color-text-muted)',
+			hoverText: 'var(--color-text)',
+			secondaryBtnText: 'var(--color-text)',
+			secondaryBtnBg: 'var(--color-surface-2)',
+			secondaryBtnBorder: 'var(--color-border-strong)'
 		}
 
 	// 共享视觉样式（卡片容器）

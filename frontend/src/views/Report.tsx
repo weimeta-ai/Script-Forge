@@ -127,7 +127,7 @@ export default function ReportPage() {
 		return (
 			<div
 				className="p-10 text-center font-sans"
-				style={{ color: '#545461' }}
+				style={{ color: 'var(--color-text-muted)' }}
 			>
 				正在加载报告…
 			</div>
@@ -138,14 +138,14 @@ export default function ReportPage() {
 		return (
 			<div
 				className="p-10 text-center font-sans"
-				style={{ color: '#604bff' }}
+				style={{ color: 'var(--color-primary)' }}
 			>
 				{error instanceof Error ? error.message : '报告加载失败'}
 				<div className="mt-4">
 					<Link
 						to="/history"
 						className="font-sans text-sm underline"
-						style={{ color: '#4934de' }}
+						style={{ color: 'var(--color-primary-hover)' }}
 					>
 						返回历史列表
 					</Link>
@@ -254,7 +254,7 @@ export default function ReportPage() {
 					</div>
 					{hasScore && (
 						<div className="review-rating">
-							<div className="review-dial" style={{ background: `conic-gradient(${color} ${Math.min(100, score)}%, #ecebf6 0)` }}>
+							<div className="review-dial" style={{ background: `conic-gradient(${color} ${Math.min(100, score)}%, var(--color-border) 0)` }}>
 								<div><strong>{score}</strong><span>综合评分</span></div>
 							</div>
 							{grade && <div>商业潜力 <b style={{ color }}>{grade}</b></div>}
@@ -281,7 +281,7 @@ export default function ReportPage() {
 						>
 							<p
 								className="font-serif italic"
-								style={{ color: '#604bff', fontSize: '15px' }}
+								style={{ color: 'var(--color-primary)', fontSize: '15px' }}
 							>
 								本报告由 AI 生成，仅供创作参考。结论可能存在偏差，请结合专业判断使用。
 							</p>
@@ -301,7 +301,7 @@ export default function ReportPage() {
 
 							<div
 								className="text-lg font-semibold"
-								style={{ color: '#101015' }}
+								style={{ color: 'var(--color-text)' }}
 							>
 								报告导航
 							</div>
@@ -309,7 +309,7 @@ export default function ReportPage() {
 								{toc.length === 0 ? (
 									<div
 										className="font-sans text-xs"
-										style={{ color: '#71717e' }}
+										style={{ color: 'var(--color-text-subtle)' }}
 									>
 										报告无可用标题
 									</div>
@@ -326,8 +326,8 @@ export default function ReportPage() {
 												padding: '8px 2px',
 												color:
 													activeId === item.id
-														? '#604bff'
-														: '#545461',
+														? 'var(--color-primary)'
+														: 'var(--color-text-muted)',
 												fontSize: '13px',
 												lineHeight: 1.6,
 											}}
@@ -339,8 +339,8 @@ export default function ReportPage() {
 													textAlign: 'right',
 													color:
 														activeId === item.id
-															? '#604bff'
-															: '#767683',
+															? 'var(--color-primary)'
+															: 'var(--color-text-subtle)',
 													fontVariantNumeric:
 														'tabular-nums',
 												}}
@@ -360,7 +360,7 @@ export default function ReportPage() {
 
 							<div
 								className="text-lg font-semibold"
-								style={{ color: '#101015' }}
+								style={{ color: 'var(--color-text)' }}
 							>
 								分析信息
 							</div>
@@ -386,20 +386,20 @@ function MetaCard({ label, value }: { label: string; value: string }) {
 			style={{
 				padding: '14px 16px',
 				borderRadius: '14px',
-				background: 'rgba(255,255,255,0.72)',
-				border: '1px solid rgba(84,84,97,0.08)',
+				background: 'var(--color-surface)',
+				border: '1px solid rgb(var(--line-rgb) / 0.08)',
 			}}
 		>
 			<div
 				className="font-sans text-[11px]"
-				style={{ color: '#71717e', marginBottom: '8px' }}
+				style={{ color: 'var(--color-text-subtle)', marginBottom: '8px' }}
 			>
 				{label}
 			</div>
 			<div
 				className="font-sans text-sm"
 				style={{
-					color: '#101015',
+					color: 'var(--color-text)',
 					lineHeight: 1.6,
 					wordBreak: 'break-word',
 				}}

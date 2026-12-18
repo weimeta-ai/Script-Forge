@@ -61,7 +61,7 @@
 	height: 36px;
 	border-radius: 8px;
 	border: 1px solid var(--color-border);
-	background-color: rgb(255 255 255 / 90%);
+	background-color: rgb(var(--surface-rgb) / 90%);
 	backdrop-filter: blur(8px);
 	color: var(--color-text);
 	cursor: pointer;
@@ -80,4 +80,11 @@
 		border-bottom: 1px solid var(--color-border);
 		font-weight: 600;
 	}
+}
+
+@media (max-width: 480px) {
+	.mobileBar {font-size: 12px}
+}
+@media (max-width: 358px) {
+	.mobileBar > span:not([role="img"]) {display: none}
 }

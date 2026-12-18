@@ -1,45 +1,60 @@
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
 
-type Theme = 'light' | 'dark';
+export type Theme = 'light' | 'dark' | 'system';
+
+const system = window.matchMedia('(prefers-color-scheme: dark)');
+const root = document.documentElement;
+const key = 'weiscript-theme';
+
+function preference(value?: string | null): Theme {
+	return value === 'dark' || value === 'light' ? value : 'system';
+}
+
+function applyTheme(theme: Theme) {
+	root.dataset.theme = theme;
+	const dark = theme === 'dark' || (theme === 'system' && system.matches);
+	if (dark === root.classList.contains('dark')) return;
+	root.classList.add('theme-changing');
+	root.classList.toggle('dark', dark);
+	// Commit the new palette in a single paint, then restore hover transitions.
+	requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theme-changing')));
+}
 
 interface AppState {
-	// 计数器：纯本地状态示范
 	count: number;
 	increment: () => void;
-
-	// 主题切换：含 DOM 副作用示范
 	theme: Theme;
-	toggleTheme: () => void;
 	setTheme: (theme: Theme) => void;
 }
 
-export const useAppStore = create<AppState>()(
-	persist(
-		(set, get) => ({
-			count: 0,
-			increment: () => set((s) => ({ count: s.count + 1 })),
+export const useAppStore = create<AppState>((set) => ({
+	count: 0,
+	increment: () => set((state) => ({ count: state.count + 1 })),
+	theme: preference(root.dataset.theme),
+	setTheme: (theme) => {
+		set({ theme });
+		try {
+			localStorage.setItem(key, theme);
+		} catch {
+			// Storage may be disabled. Keep the selection for this page.
+		}
+	},
+}));
 
-			// 默认暗黑系
-			theme: 'dark',
-			toggleTheme: () => {
-				const next = get().theme === 'light' ? 'dark' : 'light';
-				get().setTheme(next);
-			},
-			setTheme: (theme) => {
-				// 副作用：同步切换 document 的 dark class（Tailwind v4 class 策略）
-				document.documentElement.classList.toggle('dark', theme === 'dark');
-				set({ theme });
-			},
-		}),
-		{
-			name: 'app-storage',
-			partialize: (s) => ({ theme: s.theme }),
-		},
-	),
-);
-
-// 启动时同步 DOM：避免 zustand persist 异步 hydrate 期间 .dark 缺失导致首帧白屏
-if (typeof document !== 'undefined') {
-	document.documentElement.classList.toggle('dark', useAppStore.getState().theme === 'dark');
+const sync = () => applyTheme(useAppStore.getState().theme);
+const unsubscribe = useAppStore.subscribe(sync);
+function onStorage(event: StorageEvent) {
+	if (event.key === key || event.key === null) {
+		useAppStore.setState({ theme: preference(event.newValue) });
+	}
+}
+sync();
+system.addEventListener('change', sync);
+window.addEventListener('storage', onStorage);
+if (import.meta.hot) {
+	import.meta.hot.dispose(() => {
+		unsubscribe();
+		system.removeEventListener('change', sync);
+		window.removeEventListener('storage', onStorage);
+	});
 }

@@ -8,7 +8,10 @@
 
 **把剧本带进选题会之前，先看一遍故事的优势、风险和修改方向。** WeiScript 是 WEIMETA 开源的 AI 剧本评估工作台，支持短剧、漫剧与竖屏剧。内容团队可以用自己的模型和评审标准，生成结构化报告，导出 PDF 供编剧、制片和审片人讨论。
 
-![《末班来信》评估报告：综合评分、剧本信息和章节导航](docs/images/03-report.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/03-report-dark.png">
+  <img src="docs/images/03-report.png" alt="《末班来信》评估报告：综合评分、剧本信息和章节导航">
+</picture>
 
 ### 一封来自明天的信，能让观众追到第几集？
 
@@ -24,14 +27,23 @@
 
 上传文件或粘贴文本后，工作台按八个阶段整理评估结果。分析时可以查看当前阶段和耗时；报告生成后，可以按章节复核判断依据。
 
-![WeiScript 八节点分析进度](docs/images/02-analysis-progress.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/02-analysis-progress-dark.png">
+  <img src="docs/images/02-analysis-progress.png" alt="WeiScript 八节点分析进度">
+</picture>
 
 <details>
 <summary><strong>登录与导入剧本</strong>　查看工作台界面</summary>
 
-![WeiScript 登录页](docs/images/weiscript-login.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/weiscript-login-dark.png">
+  <img src="docs/images/weiscript-login.png" alt="WeiScript 登录页">
+</picture>
 
-![WeiScript 导入剧本](docs/images/weiscript-upload.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/weiscript-upload-dark.png">
+  <img src="docs/images/weiscript-upload.png" alt="WeiScript 导入剧本">
+</picture>
 
 </details>
 
@@ -68,6 +80,8 @@
 
 ## 新人使用指南
 
+外观默认跟随系统。可在登录页右上角或工作台侧栏底部选择「浅色」「深色」「系统」。手机端点顶部的外观图标即可切换。浏览器会记住选择，登录前后保持一致。
+
 <details>
 <summary>展开四步图解、首次配置建议与常见问题</summary>
 
@@ -91,7 +105,10 @@
 
 打开管理员提供的系统地址，输入账号和密码进入工作台。
 
-![WeiScript 登录工作台](docs/images/guide-01-login.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/weiscript-login-dark.png">
+  <img src="docs/images/guide-01-login.png" alt="WeiScript 登录工作台">
+</picture>
 
 如果使用首次初始化的管理员账号，请登录后立即修改默认密码。默认账号仅用于本地首次体验，不应直接用于公网部署。
 
@@ -99,7 +116,10 @@
 
 进入「导入剧本」页面后，先填写剧本名称，再上传剧本文件或直接粘贴文本。
 
-![WeiScript 导入剧本](docs/images/guide-02-upload.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/weiscript-upload-dark.png">
+  <img src="docs/images/guide-02-upload.png" alt="WeiScript 导入剧本">
+</picture>
 
 建议尽量保留剧名、人物、场景、对白、章节或集数等原始结构。结构越完整，模型越容易理解剧情关系。
 
@@ -109,7 +129,10 @@
 
 任务提交后，页面会显示当前节点、总体进度、已耗时和实时过程记录。
 
-![WeiScript 分析过程记录](docs/images/guide-03-analysis.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/02-analysis-progress-dark.png">
+  <img src="docs/images/guide-03-analysis.png" alt="WeiScript 分析过程记录">
+</picture>
 
 页面按八个节点展示分析结果；实际执行顺序由所选分析模式决定：
 
@@ -135,7 +158,10 @@
 
 分析完成后进入报告页，先查看综合评分与项目等级，再通过右侧目录逐项查看结构化分析结果。
 
-![WeiScript 报告正文与目录](docs/images/guide-04-report.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/guide-04-report-dark.png">
+  <img src="docs/images/guide-04-report.png" alt="WeiScript 报告正文与目录">
+</picture>
 
 需要留档时，可使用页面提供的 PDF 导出功能；批量导出支持将多个 PDF 打包为 ZIP。
 

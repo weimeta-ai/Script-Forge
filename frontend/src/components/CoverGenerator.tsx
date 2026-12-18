@@ -356,7 +356,7 @@ export function CoverGenerator({
 					width: 'min(960px, 100%)',
 					maxHeight: 'calc(100vh - 48px)',
 					overflow: 'auto',
-					background: '#ffffff',
+					background: 'var(--color-surface)',
 					borderRadius: 18,
 					border: '1px solid rgba(96,75,255,0.18)',
 					boxShadow: '0 24px 80px rgba(16,16,21,0.36)',
@@ -374,7 +374,7 @@ export function CoverGenerator({
 							className="font-serif font-bold"
 							style={{
 								fontSize: 22,
-								color: '#101015',
+								color: 'var(--color-text)',
 								lineHeight: 1.2,
 								margin: 0
 							}}
@@ -383,7 +383,7 @@ export function CoverGenerator({
 						</h3>
 						<div
 							className="font-sans"
-							style={{ fontSize: 12, color: '#71717e', marginTop: 6 }}
+							style={{ fontSize: 12, color: 'var(--color-text-subtle)', marginTop: 6 }}
 						>
 							一次生成 3 张候选，挑选心仪的封面后点击「使用此封面」。
 						</div>
@@ -399,19 +399,19 @@ export function CoverGenerator({
 							width: 32,
 							height: 32,
 							borderRadius: 8,
-							border: '1px solid rgba(84,84,97,0.16)',
+							border: '1px solid rgb(var(--line-rgb) / 0.16)',
 							background: 'transparent',
-							color: '#545461',
+							color: 'var(--color-text-muted)',
 							cursor: 'pointer',
 							transition: 'all 200ms ease'
 						}}
 						onMouseEnter={(e) => {
 							e.currentTarget.style.background = 'rgba(96,75,255,0.08)'
-							e.currentTarget.style.color = '#604bff'
+							e.currentTarget.style.color = 'var(--color-primary)'
 						}}
 						onMouseLeave={(e) => {
 							e.currentTarget.style.background = 'transparent'
-							e.currentTarget.style.color = '#545461'
+							e.currentTarget.style.color = 'var(--color-text-muted)'
 						}}
 					>
 						<X size={16} />
@@ -434,7 +434,7 @@ export function CoverGenerator({
 								borderRadius: 12,
 								border: '1.5px dashed rgba(96,75,255,0.3)',
 								background:
-									'linear-gradient(135deg, rgba(84,84,97,0.04) 0%, rgba(96,75,255,0.04) 100%)',
+									'linear-gradient(135deg, rgb(var(--line-rgb) / 0.04) 0%, rgba(96,75,255,0.04) 100%)',
 								display: 'flex',
 								flexDirection: 'column',
 								alignItems: 'center',
@@ -451,7 +451,7 @@ export function CoverGenerator({
 									display: 'flex',
 									alignItems: 'center',
 									justifyContent: 'center',
-									color: '#604bff'
+									color: 'var(--color-primary)'
 								}}
 							>
 								<ImageIcon size={26} />
@@ -461,7 +461,7 @@ export function CoverGenerator({
 									className="font-serif font-bold"
 									style={{
 										fontSize: 18,
-										color: '#101015',
+										color: 'var(--color-text)',
 										marginBottom: 4
 									}}
 								>
@@ -471,7 +471,7 @@ export function CoverGenerator({
 									className="font-sans"
 									style={{
 										fontSize: 12,
-										color: '#71717e',
+										color: 'var(--color-text-subtle)',
 										lineHeight: 1.6,
 										maxWidth: 320
 									}}
@@ -492,8 +492,8 @@ export function CoverGenerator({
 											borderRadius: 12,
 											overflow: 'hidden',
 											background:
-												'linear-gradient(135deg, rgba(84,84,97,0.08) 0%, rgba(96,75,255,0.05) 100%)',
-											border: '1px solid rgba(84,84,97,0.12)',
+												'linear-gradient(135deg, rgb(var(--line-rgb) / 0.08) 0%, rgba(96,75,255,0.05) 100%)',
+											border: '1px solid rgb(var(--line-rgb) / 0.12)',
 											display: 'flex',
 											alignItems: 'center',
 											justifyContent: 'center',
@@ -506,7 +506,7 @@ export function CoverGenerator({
 												flexDirection: 'column',
 												alignItems: 'center',
 												gap: 8,
-												color: '#71717e'
+												color: 'var(--color-text-subtle)'
 											}}
 										>
 											<Loader2 size={22} className="animate-spin" />
@@ -529,10 +529,10 @@ export function CoverGenerator({
 										borderRadius: 12,
 										overflow: 'hidden',
 										border: isSelected
-											? '2px solid #4A7C5A'
+											? '2px solid var(--color-success)'
 											: isPending
 												? '2px solid #604bff'
-												: '1px solid rgba(84,84,97,0.16)',
+												: '1px solid rgb(var(--line-rgb) / 0.16)',
 										boxShadow: isSelected
 											? '0 8px 24px rgba(74,124,90,0.18)'
 											: isPending
@@ -548,7 +548,7 @@ export function CoverGenerator({
 									}}
 									onMouseLeave={(e) => {
 										if (!isSelected && !isPending)
-											e.currentTarget.style.borderColor = 'rgba(84,84,97,0.16)'
+											e.currentTarget.style.borderColor = 'rgb(var(--line-rgb) / 0.16)'
 									}}
 								>
 									<img
@@ -577,7 +577,7 @@ export function CoverGenerator({
 												width: 26,
 												height: 26,
 												borderRadius: '50%',
-												background: '#4A7C5A',
+												background: '#137657',
 												color: '#ffffff',
 												display: 'flex',
 												alignItems: 'center',
@@ -637,7 +637,7 @@ export function CoverGenerator({
 													width: 'min(172px, 82%)',
 													padding: '14px 12px 12px',
 													borderRadius: 10,
-													background: '#ffffff',
+													background: 'var(--color-surface)',
 													boxShadow: '0 12px 32px rgba(16,16,21,0.4)',
 													border: '1px solid rgba(96,75,255,0.22)',
 													textAlign: 'center',
@@ -648,7 +648,7 @@ export function CoverGenerator({
 													style={{
 														fontSize: 12,
 														fontWeight: 600,
-														color: '#101015',
+														color: 'var(--color-text)',
 														marginBottom: 10,
 														letterSpacing: '0.02em'
 													}}
@@ -727,10 +727,10 @@ export function CoverGenerator({
 									fontWeight: 600,
 									color:
 										stage === 'error'
-											? '#604bff'
+											? 'var(--color-primary)'
 											: stage === 'done'
-												? '#4A7C5A'
-												: '#101015'
+												? 'var(--color-success)'
+												: 'var(--color-text)'
 								}}
 							>
 								{stage === 'error' && (
@@ -746,7 +746,7 @@ export function CoverGenerator({
 										style={{
 											fontWeight: 400,
 											fontSize: 11,
-											color: '#71717e',
+											color: 'var(--color-text-subtle)',
 											marginLeft: 6
 										}}
 									>
@@ -761,10 +761,10 @@ export function CoverGenerator({
 									fontWeight: 700,
 									color:
 										stage === 'error'
-											? '#604bff'
+											? 'var(--color-primary)'
 											: stage === 'done'
-												? '#4A7C5A'
-												: '#604bff',
+												? 'var(--color-success)'
+												: 'var(--color-primary)',
 									letterSpacing: '-0.02em'
 								}}
 							>
@@ -776,9 +776,9 @@ export function CoverGenerator({
 								position: 'relative',
 								height: 18,
 								borderRadius: 999,
-								background: 'rgba(84,84,97,0.10)',
+								background: 'rgb(var(--line-rgb) / 0.10)',
 								overflow: 'hidden',
-								border: '1px solid rgba(84,84,97,0.08)'
+								border: '1px solid rgb(var(--line-rgb) / 0.08)'
 							}}
 						>
 							<div
@@ -790,7 +790,7 @@ export function CoverGenerator({
 										stage === 'error'
 											? 'linear-gradient(90deg, #604bff 0%, #4934de 100%)'
 											: stage === 'done'
-												? 'linear-gradient(90deg, #4A7C5A 0%, #5A8B5A 100%)'
+												? 'linear-gradient(90deg, var(--color-success) 0%, #5A8B5A 100%)'
 												: 'linear-gradient(90deg, #604bff 0%, #5541eb 100%)',
 									borderRadius: 999,
 									transition: 'width 360ms cubic-bezier(0.22,1,0.36,1)'
@@ -806,7 +806,7 @@ export function CoverGenerator({
 								style={{
 									marginTop: 8,
 									fontSize: 11,
-									color: '#71717e',
+									color: 'var(--color-text-subtle)',
 									lineHeight: 1.6
 								}}
 							>
@@ -825,7 +825,7 @@ export function CoverGenerator({
 							fontSize: 12,
 							padding: '10px 14px',
 							borderRadius: 8,
-							color: '#604bff',
+							color: 'var(--color-primary)',
 							background: 'rgba(96,75,255,0.06)',
 							border: '1px solid rgba(96,75,255,0.2)',
 							display: 'flex',
@@ -889,7 +889,7 @@ export function CoverGenerator({
 					</button>
 				</div>
 
-				<div className="font-mono" style={{ fontSize: 10, color: '#767683', marginTop: 10 }}>
+				<div className="font-mono" style={{ fontSize: 10, color: 'var(--color-text-subtle)', marginTop: 10 }}>
 					script: {scriptId.slice(0, 8)}…
 				</div>
 			</div>
