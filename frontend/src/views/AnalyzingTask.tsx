@@ -767,9 +767,9 @@ function NodeCard({
 					: isDone
 						? '1px solid rgba(96,75,255,0.14)'
 						: isError
-							? '1px solid rgba(96,75,255,0.24)'
+							? '1px solid rgba(196,49,64,0.24)'
 							: '1px solid rgba(84,84,97,0.10)',
-				background: 'rgba(250,246,239,0.72)',
+				background: 'var(--color-surface)',
 				boxShadow: 'none',
 				marginBottom: isLast ? 0 : 12
 			}}
@@ -785,11 +785,11 @@ function NodeCard({
 					className="rounded-full px-2.5 py-1 text-[11px] font-sans"
 					style={{
 						color:
-							isRunning || isDone || isError
+							isError ? 'var(--color-danger)' : isRunning || isDone
 								? 'var(--color-primary)'
 								: 'var(--color-text-subtle)',
 						background:
-							isError || isDone || isRunning
+							isError ? 'rgba(196,49,64,0.08)' : isDone || isRunning
 								? 'rgba(96,75,255,0.08)'
 								: 'rgba(84,84,97,0.06)'
 					}}
@@ -934,9 +934,9 @@ function MetricCard({ label, value }: { label: string; value: string }) {
 	return (
 		<div
 			style={{
-				padding: '12px 14px',
+				padding: '12px 8px',
 				borderRadius: '12px',
-				background: 'rgba(255,255,255,0.72)',
+				background: 'var(--color-surface)',
 				border: '1px solid rgba(84,84,97,0.08)'
 			}}
 		>
@@ -947,7 +947,7 @@ function MetricCard({ label, value }: { label: string; value: string }) {
 				{label}
 			</div>
 			<div
-				className="font-serif text-[22px] font-bold leading-none"
+				className="font-sans text-[18px] font-bold leading-none"
 				style={{ color: 'var(--color-text)' }}
 			>
 				{value}

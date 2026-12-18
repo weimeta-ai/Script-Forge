@@ -92,8 +92,8 @@ export function AnimatedProgress({
 					height: '100%',
 					borderRadius: '999px',
 					background: isError
-						? '#604bff'
-						: 'linear-gradient(90deg, #604bff 0%, #5541eb 55%, #E6B58A 100%)',
+						? 'var(--color-danger)'
+						: 'linear-gradient(90deg, #604bff 0%, #5541eb 55%, #9587ff 100%)',
 					position: 'relative',
 					overflow: 'hidden',
 				}}

@@ -17,7 +17,7 @@ import {
 	useScripts,
 	type ScriptListItem
 } from '../api/scripts'
-import coverFallback from '../assets/defalt.png'
+import coverFallback from '/drama-cover-default.svg?url'
 import { PageBackground } from '../components/shell/PageBackground'
 import { toast } from '../store/toast'
 
@@ -390,7 +390,7 @@ function HistoryCard({
 			: isStopped
 				? { text: '⊘ 已停止', bg: 'rgba(84,84,97,0.85)' }
 				: isError
-					? { text: '⚠ 分析失败', bg: 'rgba(96,75,255,0.92)' }
+					? { text: '⚠ 分析失败', bg: 'rgba(196,49,64,0.92)' }
 					: { text: '待分析', bg: 'rgba(84,84,97,0.85)' }
 
 	// 重试：用最近任务的 mode 触发新 task，并跳到分析进度页
@@ -425,11 +425,11 @@ function HistoryCard({
 
 	// 是否有真实封面：决定卡片整体配色策略
 	// Why：深色卡片+白字能适配任意海报（多数短剧海报是深色高对比）；
-	//      但米色缺省图叠在深色卡片上视觉割裂，所以缺省场景切到米色主题
+	//      但浅色缺省图叠在深色卡片上视觉割裂，所以缺省场景切到浅色主题
 	const hasCover = Boolean(script.coverUrl)
 	const coverSrc = script.coverUrl || coverFallback
 
-	// 卡片主题 token：深色（真实封面）/ 米色（缺省图）
+	// 卡片主题 token：深色（真实封面）/ 浅色（缺省图）
 	const theme = hasCover
 		? {
 			cardBg: '#101015',
@@ -457,18 +457,18 @@ function HistoryCard({
 			textSoft: 'rgba(16,16,21,0.6)',
 			titleShadow: 'none',
 			scoreShadow: 'none',
-			chipBg: 'rgba(212,184,150,0.35)',
-			chipBorder: 'rgba(212,184,150,0.6)',
+			chipBg: 'rgba(194,187,255,0.35)',
+			chipBorder: 'rgba(194,187,255,0.6)',
 			badgeBorder: 'rgba(255,255,255,0.45)',
 			badgeShadow: 'none',
 			overlay: 'none',
 			hoverOverlay:
 				'linear-gradient(180deg, rgba(245,245,250,0) 0%, rgba(245,245,250,0.96) 45%, rgba(245,245,250,1) 100%)',
-			hoverEyebrow: 'rgba(93,64,55,0.7)',
+			hoverEyebrow: 'rgba(62,59,91,0.7)',
 			hoverText: 'rgba(16,16,21,0.88)',
-			secondaryBtnText: '#5D4037',
-			secondaryBtnBg: 'rgba(93,64,55,0.1)',
-			secondaryBtnBorder: 'rgba(93,64,55,0.3)'
+			secondaryBtnText: '#282641',
+			secondaryBtnBg: 'rgba(62,59,91,0.1)',
+			secondaryBtnBorder: 'rgba(62,59,91,0.3)'
 		}
 
 	// 共享视觉样式（卡片容器）
@@ -556,7 +556,7 @@ function HistoryCard({
 				</div>
 			)}
 
-			{/* 渐变叠层：仅真实封面图需要（米色缺省图本身已柔和，无需遮罩） */}
+			{/* 渐变叠层：仅真实封面图需要（浅色缺省图本身已柔和，无需遮罩） */}
 			{hasCover && (
 				<div
 					aria-hidden
@@ -843,7 +843,7 @@ function HistoryCard({
 function getGradeColor(score?: number): string {
 	if (score === undefined) return '#71717e'
 	if (score >= 80) return '#604bff'
-	if (score >= 70) return '#9A6B4F'
+	if (score >= 70) return '#5541eb'
 	if (score >= 60) return '#71717e'
 	return '#545461'
 }

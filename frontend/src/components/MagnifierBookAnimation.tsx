@@ -15,10 +15,10 @@ function getColors(status: BookAnimStatus) {
 	if (status === 'error') {
 		return {
 			pageFill: '#f9f9fb',
-			pageStroke: 'rgba(96,75,255,0.45)',
-			spineColor: 'rgba(96,75,255,0.55)',
-			textColor: 'rgba(96,75,255,0.35)',
-			frameColor: '#7a2e29'
+			pageStroke: 'rgba(196,49,64,0.45)',
+			spineColor: 'rgba(196,49,64,0.55)',
+			textColor: 'rgba(196,49,64,0.35)',
+			frameColor: '#c43140'
 		}
 	}
 	if (status === 'canceled') {
@@ -35,7 +35,7 @@ function getColors(status: BookAnimStatus) {
 		pageStroke: 'rgba(96,75,255,0.18)',
 		spineColor: 'rgba(96,75,255,0.32)',
 		textColor: 'rgba(84,84,97,0.3)',
-		frameColor: '#8b6f5a'
+		frameColor: '#604bff'
 	}
 }
 
@@ -236,7 +236,7 @@ export function MagnifierBookAnimation({ status }: Props) {
 					transition={{ duration: 0.32, ease: easeSnappy }}
 					style={{ transformOrigin: '225px 42px' }}
 				>
-					<circle cx={225} cy={42} r={15} fill="#604bff" />
+					<circle cx={225} cy={42} r={15} fill="#c43140" />
 					<path
 						d="M 220 37.5 L 230 46.5 M 230 37.5 L 220 46.5"
 						stroke="white"

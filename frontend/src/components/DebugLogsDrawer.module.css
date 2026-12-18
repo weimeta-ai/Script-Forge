@@ -18,7 +18,7 @@
 	flex-direction: column;
 	width: min(680px, 92vw);
 	background-color: rgb(8 12 24 / 95%);
-	border-left: 1px solid rgb(232 220 203 / 80%);
+	border-left: 1px solid rgb(228 228 238 / 80%);
 	box-shadow: -20px 0 60px rgb(0 0 0 / 50%);
 }
 
@@ -28,7 +28,7 @@
 	align-items: center;
 	justify-content: space-between;
 	padding: 16px 20px;
-	border-bottom: 1px solid rgb(232 220 203 / 60%);
+	border-bottom: 1px solid rgb(228 228 238 / 60%);
 	background-color: rgb(12 16 28 / 80%);
 }
 
@@ -45,8 +45,8 @@
 	width: 36px;
 	height: 36px;
 	border-radius: 8px;
-	border: 1px solid rgb(217 119 70 / 30%);
-	background-color: rgb(217 119 70 / 10%);
+	border: 1px solid rgb(96 75 255 / 30%);
+	background-color: rgb(96 75 255 / 10%);
 	color: var(--color-primary);
 }
 
@@ -73,7 +73,7 @@
 .shortcutHint {
 	font-family: var(--font-mono);
 	font-size: var(--text-xs);
-	background-color: rgb(217 119 70 / 15%);
+	background-color: rgb(96 75 255 / 15%);
 	border-radius: 3px;
 	padding: 1px 4px;
 	color: var(--color-primary);
@@ -109,7 +109,7 @@
 	flex-direction: column;
 	gap: 8px;
 	padding: 12px 20px;
-	border-bottom: 1px solid rgb(232 220 203 / 60%);
+	border-bottom: 1px solid rgb(228 228 238 / 60%);
 	background-color: rgb(12 16 28 / 50%);
 }
 
@@ -148,13 +148,13 @@
 }
 
 .chip:hover {
-	border-color: rgb(217 119 70 / 50%);
+	border-color: rgb(96 75 255 / 50%);
 	color: var(--color-primary);
 }
 
 .chipActive {
-	border-color: rgb(217 119 70 / 60%);
-	background-color: rgb(217 119 70 / 15%);
+	border-color: rgb(96 75 255 / 60%);
+	background-color: rgb(96 75 255 / 15%);
 	color: var(--color-primary);
 }
 
@@ -290,9 +290,9 @@
 }
 
 .levelBadgeInfo {
-	background-color: rgb(217 119 70 / 15%);
+	background-color: rgb(96 75 255 / 15%);
 	color: var(--color-primary);
-	border: 1px solid rgb(217 119 70 / 30%);
+	border: 1px solid rgb(96 75 255 / 30%);
 }
 
 .levelBadgeDebug {
@@ -333,7 +333,7 @@
 .logDim {
 	font-size: var(--text-xs);
 	color: var(--color-primary);
-	background-color: rgb(217 119 70 / 10%);
+	background-color: rgb(96 75 255 / 10%);
 	padding: 1px 4px;
 	border-radius: 2px;
 }
@@ -362,7 +362,7 @@
 }
 
 .levelInfo {
-	border-left-color: rgb(217 119 70 / 50%);
+	border-left-color: rgb(96 75 255 / 50%);
 }
 
 .levelDebug {

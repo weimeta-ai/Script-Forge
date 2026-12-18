@@ -1,4 +1,7 @@
-<img src="frontend/public/weiscript.svg" width="230" alt="WeiScript" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/weiscript-dark.svg" />
+  <img src="frontend/public/weiscript.svg" width="230" alt="WeiScript" />
+</picture>
 
 # WeiScript 唯元剧创智能体
 
@@ -20,29 +23,29 @@ WeiScript 是由深圳市唯元智创科技有限公司（WEIMETA）开源的短
 
 ![WeiScript 导入剧本](docs/images/weiscript-upload.png)
 
-以上界面使用示例账号和模拟积分。下方分析进度、报告截图及演示录屏保留升级前的界面。
+以下以虚构剧本《末班来信》为例，展示从八节点分析到评估报告的流程。截图与动图使用 WeiScript 界面和模拟数据，评分仅用于展示。
 
 ### 八节点分析进度
 
-![02-analysis-progress.png](docs/images/02-analysis-progress.png)
+![WeiScript 八节点分析进度](docs/images/02-analysis-progress.png)
 
 ### 结构化评估报告
 
-![03-report.png](docs/images/03-report.png)
+![WeiScript 结构化评估报告](docs/images/03-report.png)
 
 ---
 
 ## 🎬 产品演示
 
-下面内容均来自真实产品界面，README 直接展示动态预览。
+管理员可设置模型和默认分析模式。用户可在报告页查看评估依据，打开封面生成面板。演示不调用外部模型。
 
 ### LLM 运行时配置
 
-![demo-llm.gif](docs/images/demo-llm.gif)
+![WeiScript 模型配置与分析模式切换](docs/images/demo-llm.gif)
 
-### 报告与封面生成流程
+### 查看报告与打开封面生成面板
 
-![demo-report.gif](docs/images/demo-report.gif)
+![WeiScript 报告阅读与封面入口](docs/images/demo-report.gif)
 
 ### 60–90 秒新人演示建议
 
@@ -80,7 +83,7 @@ WeiScript 是由深圳市唯元智创科技有限公司（WEIMETA）开源的短
 
 打开管理员提供的系统地址，输入账号和密码进入工作台。
 
-![guide-01-login.png](docs/images/guide-01-login.png)
+![WeiScript 登录工作台](docs/images/guide-01-login.png)
 
 如果使用首次初始化的管理员账号，请登录后立即修改默认密码。默认账号仅用于本地首次体验，不应直接用于公网部署。
 
@@ -88,7 +91,7 @@ WeiScript 是由深圳市唯元智创科技有限公司（WEIMETA）开源的短
 
 进入「导入剧本」页面后，先填写剧本名称，再上传剧本文件或直接粘贴文本。
 
-![guide-02-upload.png](docs/images/guide-02-upload.png)
+![WeiScript 导入剧本](docs/images/guide-02-upload.png)
 
 建议尽量保留剧名、人物、场景、对白、章节或集数等原始结构。结构越完整，模型越容易理解剧情关系。
 
@@ -98,7 +101,7 @@ WeiScript 是由深圳市唯元智创科技有限公司（WEIMETA）开源的短
 
 任务提交后，页面会显示当前节点、总体进度、已耗时和实时过程记录。
 
-![guide-03-analysis.png](docs/images/guide-03-analysis.png)
+![WeiScript 分析过程记录](docs/images/guide-03-analysis.png)
 
 页面按八个节点展示分析结果；实际执行顺序由所选分析模式决定：
 
@@ -124,7 +127,7 @@ WeiScript 是由深圳市唯元智创科技有限公司（WEIMETA）开源的短
 
 分析完成后进入报告页，先查看综合评分与项目等级，再通过右侧目录逐项查看结构化分析结果。
 
-![guide-04-report.png](docs/images/guide-04-report.png)
+![WeiScript 报告正文与目录](docs/images/guide-04-report.png)
 
 需要留档时，可使用页面提供的 PDF 导出功能；批量导出支持将多个 PDF 打包为 ZIP。
 

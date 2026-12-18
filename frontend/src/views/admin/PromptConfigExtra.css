@@ -205,7 +205,7 @@
 .prompt-viewer-overlay {
 	position: fixed;
 	inset: 0;
-	background-color: rgb(20 14 8 / 60%);
+	background-color: rgb(16 16 21 / 60%);
 	backdrop-filter: blur(4px);
 	z-index: 100;
 	display: flex;
@@ -220,7 +220,7 @@
 	background-color: var(--color-surface);
 	border: 1px solid var(--color-border);
 	border-radius: 12px;
-	box-shadow: 0 12px 48px rgb(20 14 8 / 30%);
+	box-shadow: 0 12px 48px rgb(16 16 21 / 30%);
 	display: flex;
 	flex-direction: column;
 	overflow: hidden;
