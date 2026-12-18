@@ -177,7 +177,7 @@ function buildHtml(input: PdfInput): string {
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
-  <title>${escapeHtml(title)} · 短剧商业潜力评估报告 · WeiTV</title>
+  <title>${escapeHtml(title)} · 短剧商业潜力评估报告 · WeiScript</title>
   <style>
     * { box-sizing: border-box; }
     html, body {
@@ -190,7 +190,7 @@ function buildHtml(input: PdfInput): string {
       background: #ffffff;
     }
 
-    /* ===== WeiTV 水印（fixed：每页重复，斜向平铺） ===== */
+    /* ===== WeiScript 水印（fixed：每页重复，斜向平铺） ===== */
     .watermark-layer {
       position: fixed;
       top: 0; left: 0; right: 0; bottom: 0;
@@ -464,10 +464,10 @@ function buildHtml(input: PdfInput): string {
 <body>
   <div class="watermark-layer" aria-hidden="true">
     ${Array.from({ length: 8 })
-      .map(() => '<div class="watermark-cell"><span>WeiTV</span></div>')
+      .map(() => '<div class="watermark-cell"><span>WeiScript</span></div>')
       .join('')}
   </div>
-  <div class="brand-corner">WeiTV 唯元剧创智能体</div>
+  <div class="brand-corner">WeiScript 唯元剧创智能体</div>
 
   <section class="hero">
     <div class="hero-row ${coverUrl ? '' : 'no-cover'}">

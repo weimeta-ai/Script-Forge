@@ -126,7 +126,7 @@ export function AppShell({
 				>
 					<Menu strokeWidth={2} />
 				</button>
-				<img src="/weitv.svg" width="92" height="20" alt="WeiTV" />
+				<img src="/weiscript.svg" width="132" height="17" alt="WeiScript" />
 				<span>唯元剧创智能体</span>
 			</div>
 

@@ -72,10 +72,10 @@ export function AppSidebar({
 			{/* 品牌 */}
 			<div className={styles.header}>
 				{collapsed ? (
-					<img src="/favicon.svg" width="32" height="32" alt="WeiTV" title="WeiTV 唯元剧创智能体" />
+					<img src="/favicon.svg" width="32" height="32" alt="WeiScript" title="WeiScript 唯元剧创智能体" />
 				) : (
 					<div className={styles.brandText}>
-						<img src="/weitv.svg" width="115" height="25" alt="WeiTV" />
+						<img src="/weiscript.svg" width="170" height="22" alt="WeiScript" />
 						<span className={styles.brandName}>唯元剧创智能体</span>
 					</div>
 				)}

@@ -1,8 +1,8 @@
-# WeiTV 唯元剧创智能体 · 前端
+# WeiScript 唯元剧创智能体 · 前端
 
 [完整项目启动与初始化](../README.md) · [生产部署](../DEPLOY.md)
 
-品牌字标见 [weitv.svg](public/weitv.svg)，配色与字体在 [index.css](src/index.css) 中定义。单独运行前端需要连接已初始化的后端才能登录。
+品牌字标见 [weiscript.svg](public/weiscript.svg)，配色与字体在 [index.css](src/index.css) 中定义。单独运行前端需要连接已初始化的后端才能登录。
 
 ## React + TypeScript + Vite
 

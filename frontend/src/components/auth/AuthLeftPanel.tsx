@@ -3,7 +3,7 @@
 // 职责（SOLID-S）：仅负责左栏视觉呈现
 //   - 拉取后台上传的启用轮播（useActiveBanners）
 //   - 三态渲染：有数据 → LoginCarousel；加载中 → Loader2；空 → 静态 loginBg 兜底
-//   - 底部品牌信息条（v1.0 · © WeiTV 唯元剧创智能体）
+//   - 底部品牌信息条（v1.0 · © WeiScript 唯元剧创智能体）
 // =============================================================================
 
 import { Loader2 } from 'lucide-react';
@@ -87,7 +87,7 @@ export function AuthLeftPanel() {
 					}}
 				>
 					<span>v1.0 · 专为剧本审片流程打造</span>
-					<span>© WeiTV 唯元剧创智能体</span>
+					<span>© WeiScript 唯元剧创智能体</span>
 				</div>
 			</div>
 		</section>
