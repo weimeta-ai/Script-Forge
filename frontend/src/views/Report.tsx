@@ -126,7 +126,7 @@ export default function ReportPage() {
 		return (
 			<div
 				className="p-10 text-center font-sans"
-				style={{ color: '#66594C' }}
+				style={{ color: '#545461' }}
 			>
 				正在加载报告…
 			</div>
@@ -137,14 +137,14 @@ export default function ReportPage() {
 		return (
 			<div
 				className="p-10 text-center font-sans"
-				style={{ color: '#B8443C' }}
+				style={{ color: '#604bff' }}
 			>
 				{error instanceof Error ? error.message : '报告加载失败'}
 				<div className="mt-4">
 					<Link
 						to="/history"
 						className="font-sans text-sm underline"
-						style={{ color: '#98352F' }}
+						style={{ color: '#4934de' }}
 					>
 						返回历史列表
 					</Link>
@@ -236,7 +236,7 @@ export default function ReportPage() {
 						style={{
 							paddingBottom: 28,
 							marginBottom: 28,
-							borderBottom: '1px solid rgba(102,89,76,0.10)',
+							borderBottom: '1px solid rgba(84,84,97,0.10)',
 						}}
 					>
 						<div className="eyebrow mb-4">报告输出</div>
@@ -273,23 +273,23 @@ export default function ReportPage() {
 									flex: '0 0 auto',
 									width: 240,
 									padding: 0,
-									border: '1px solid rgba(102,89,76,0.16)',
+									border: '1px solid rgba(84,84,97,0.16)',
 									borderRadius: 14,
 									overflow: 'hidden',
 									background: 'transparent',
 									cursor: 'pointer',
 									transition: 'all 240ms cubic-bezier(0.22,1,0.36,1)',
-									boxShadow: '0 6px 18px rgba(102,89,76,0.08)',
+									boxShadow: '0 6px 18px rgba(84,84,97,0.08)',
 								}}
 								onMouseEnter={(e) => {
 									e.currentTarget.style.transform = 'translateY(-2px)';
 									e.currentTarget.style.boxShadow =
-										'0 10px 26px rgba(184,68,60,0.16)';
+										'0 10px 26px rgba(96,75,255,0.16)';
 								}}
 								onMouseLeave={(e) => {
 									e.currentTarget.style.transform = 'translateY(0)';
 									e.currentTarget.style.boxShadow =
-										'0 6px 18px rgba(102,89,76,0.08)';
+										'0 6px 18px rgba(84,84,97,0.08)';
 								}}
 							>
 								<div
@@ -297,8 +297,8 @@ export default function ReportPage() {
 										position: 'relative',
 										aspectRatio: '3 / 4',
 										background: previewCoverUrl
-											? '#1C1815'
-											: 'linear-gradient(135deg, rgba(102,89,76,0.08) 0%, rgba(184,68,60,0.05) 100%)',
+											? '#101015'
+											: 'linear-gradient(135deg, rgba(84,84,97,0.08) 0%, rgba(96,75,255,0.05) 100%)',
 										display: 'flex',
 										alignItems: 'center',
 										justifyContent: 'center',
@@ -327,7 +327,7 @@ export default function ReportPage() {
 												flexDirection: 'column',
 												alignItems: 'center',
 												gap: 6,
-												color: '#A89A8A',
+												color: '#767683',
 											}}
 										>
 											{isCoverGenerating ? (
@@ -338,8 +338,8 @@ export default function ReportPage() {
 															width: 22,
 															height: 22,
 															borderRadius: '50%',
-															border: '2px solid rgba(184,68,60,0.25)',
-															borderTopColor: '#B8443C',
+															border: '2px solid rgba(96,75,255,0.25)',
+															borderTopColor: '#604bff',
 															animation: 'spin 0.8s linear infinite',
 														}}
 													/>
@@ -373,12 +373,12 @@ export default function ReportPage() {
 												gap: 5,
 												padding: '4px 9px',
 												borderRadius: 999,
-												background: 'rgba(184,68,60,0.92)',
-												color: '#FFFBF5',
+												background: 'rgba(96,75,255,0.92)',
+												color: '#ffffff',
 												fontSize: 10,
 												fontWeight: 600,
 												letterSpacing: '0.04em',
-												boxShadow: '0 4px 12px rgba(184,68,60,0.32)',
+												boxShadow: '0 4px 12px rgba(96,75,255,0.32)',
 												backdropFilter: 'blur(4px)',
 											}}
 										>
@@ -388,8 +388,8 @@ export default function ReportPage() {
 													width: 6,
 													height: 6,
 													borderRadius: '50%',
-													background: '#FFFBF5',
-													boxShadow: '0 0 0 3px rgba(255,251,245,0.24)',
+													background: '#ffffff',
+													boxShadow: '0 0 0 3px rgba(255,255,255,0.24)',
 												}}
 											/>
 											封面生成中…
@@ -408,12 +408,12 @@ export default function ReportPage() {
 												gap: 5,
 												padding: '4px 9px',
 												borderRadius: 999,
-												background: 'rgba(184,68,60,0.92)',
-												color: '#FFFBF5',
+												background: 'rgba(96,75,255,0.92)',
+												color: '#ffffff',
 												fontSize: 10,
 												fontWeight: 600,
 												letterSpacing: '0.04em',
-												boxShadow: '0 4px 12px rgba(184,68,60,0.32)',
+												boxShadow: '0 4px 12px rgba(96,75,255,0.32)',
 												backdropFilter: 'blur(4px)',
 											}}
 										>
@@ -423,8 +423,8 @@ export default function ReportPage() {
 													width: 6,
 													height: 6,
 													borderRadius: '50%',
-													background: '#FFFBF5',
-													boxShadow: '0 0 0 3px rgba(255,251,245,0.24)',
+													background: '#ffffff',
+													boxShadow: '0 0 0 3px rgba(255,255,255,0.24)',
 												}}
 											/>
 											已生成 {coverCandidates.length} 张 · 待选定
@@ -439,8 +439,8 @@ export default function ReportPage() {
 											bottom: 0,
 											padding: '14px 8px 6px',
 											background:
-												'linear-gradient(180deg, rgba(28,24,21,0) 0%, rgba(28,24,21,0.6) 100%)',
-											color: '#FFFBF5',
+												'linear-gradient(180deg, rgba(16,16,21,0) 0%, rgba(16,16,21,0.6) 100%)',
+											color: '#ffffff',
 											fontSize: 10,
 											textAlign: 'center',
 											letterSpacing: '0.04em',
@@ -471,7 +471,7 @@ export default function ReportPage() {
 										style={{
 											fontSize: 'clamp(34px, 4.8vw, 58px)',
 											lineHeight: 1.05,
-											color: '#1C1815',
+											color: '#101015',
 											marginBottom: '10px',
 											letterSpacing: '-0.02em',
 										}}
@@ -480,13 +480,13 @@ export default function ReportPage() {
 									</h1>
 									<div
 										className="mb-4 font-serif text-xl"
-										style={{ color: '#B8443C' }}
+										style={{ color: '#604bff' }}
 									>
 										短剧商业潜力评估报告
 									</div>
 									<div
 										className="font-sans text-sm"
-										style={{ color: '#66594C', lineHeight: 1.8 }}
+										style={{ color: '#545461', lineHeight: 1.8 }}
 									>
 										由高阶算法生成，包含总体评分、结构判断、市场定位与可执行优化建议。
 									</div>
@@ -500,9 +500,9 @@ export default function ReportPage() {
 											padding: '24px 28px',
 											borderRadius: '22px',
 											background:
-												'linear-gradient(160deg, rgba(255,255,255,0.94) 0%, rgba(255,250,246,0.78) 100%)',
+												'linear-gradient(160deg, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0.78) 100%)',
 											border: `1px solid ${color}22`,
-											boxShadow: `0 12px 32px rgba(102,89,76,0.08), 0 1px 0 rgba(255,255,255,0.6) inset`,
+											boxShadow: `0 12px 32px rgba(84,84,97,0.08), 0 1px 0 rgba(255,255,255,0.6) inset`,
 											overflow: 'hidden',
 											isolation: 'isolate',
 											display: 'flex',
@@ -550,7 +550,7 @@ export default function ReportPage() {
 											<div
 												className="font-sans text-[11px] uppercase"
 												style={{
-													color: '#8B7B6A',
+													color: '#71717e',
 													marginBottom: '8px',
 													letterSpacing: '0.18em',
 													fontWeight: 600,
@@ -580,7 +580,7 @@ export default function ReportPage() {
 												<div
 													className="pb-3 font-sans"
 													style={{
-														color: '#A89A8A',
+														color: '#767683',
 														fontSize: 15,
 														fontWeight: 500,
 														letterSpacing: '0.02em',
@@ -639,7 +639,7 @@ export default function ReportPage() {
 											<div
 												className="font-sans text-[11px]"
 												style={{
-													color: '#8B7B6A',
+													color: '#71717e',
 													letterSpacing: '0.04em',
 												}}
 											>
@@ -676,13 +676,13 @@ export default function ReportPage() {
 						<div
 							className="mt-16 rounded-[16px] px-5 py-4 text-center"
 							style={{
-								border: '1px solid rgba(184,68,60,0.14)',
-								background: 'rgba(184,68,60,0.04)',
+								border: '1px solid rgba(96,75,255,0.14)',
+								background: 'rgba(96,75,255,0.04)',
 							}}
 						>
 							<p
 								className="font-serif italic"
-								style={{ color: '#B8443C', fontSize: '15px' }}
+								style={{ color: '#604bff', fontSize: '15px' }}
 							>
 								本报告由 AI 生成，仅供创作参考。结论可能存在偏差，请结合专业判断使用。
 							</p>
@@ -702,7 +702,7 @@ export default function ReportPage() {
 							<div className="eyebrow mb-2">报告摘要</div>
 							<div
 								className="font-serif text-2xl font-bold"
-								style={{ color: '#1C1815' }}
+								style={{ color: '#101015' }}
 							>
 								报告导航
 							</div>
@@ -710,7 +710,7 @@ export default function ReportPage() {
 								{toc.length === 0 ? (
 									<div
 										className="font-sans text-xs"
-										style={{ color: '#8B7B6A' }}
+										style={{ color: '#71717e' }}
 									>
 										报告无可用标题
 									</div>
@@ -727,8 +727,8 @@ export default function ReportPage() {
 												padding: '8px 2px',
 												color:
 													activeId === item.id
-														? '#B8443C'
-														: '#66594C',
+														? '#604bff'
+														: '#545461',
 												fontSize: '13px',
 												lineHeight: 1.6,
 											}}
@@ -740,8 +740,8 @@ export default function ReportPage() {
 													textAlign: 'right',
 													color:
 														activeId === item.id
-															? '#B8443C'
-															: '#A89A8A',
+															? '#604bff'
+															: '#767683',
 													fontVariantNumeric:
 														'tabular-nums',
 												}}
@@ -761,7 +761,7 @@ export default function ReportPage() {
 							<div className="eyebrow mb-2">知识库信息</div>
 							<div
 								className="font-serif text-2xl font-bold"
-								style={{ color: '#1C1815' }}
+								style={{ color: '#101015' }}
 							>
 								分析信息
 							</div>
@@ -788,19 +788,19 @@ function MetaCard({ label, value }: { label: string; value: string }) {
 				padding: '14px 16px',
 				borderRadius: '14px',
 				background: 'rgba(255,255,255,0.72)',
-				border: '1px solid rgba(102,89,76,0.08)',
+				border: '1px solid rgba(84,84,97,0.08)',
 			}}
 		>
 			<div
 				className="font-sans text-[11px]"
-				style={{ color: '#8B7B6A', marginBottom: '8px' }}
+				style={{ color: '#71717e', marginBottom: '8px' }}
 			>
 				{label}
 			</div>
 			<div
 				className="font-sans text-sm"
 				style={{
-					color: '#1C1815',
+					color: '#101015',
 					lineHeight: 1.6,
 					wordBreak: 'break-word',
 				}}

@@ -122,16 +122,16 @@ export default function HistoryPage() {
 					padding: 20,
 					marginBottom: 40,
 					borderRadius: '14px',
-					border: '1px solid rgba(230, 74, 25, 0.2)',
-					background: 'radial-gradient(80% 60% at 20% 0%, rgba(255, 122, 77, 0.1) 0%, transparent 70%), rgba(255, 252, 247, 0.92)',
-					boxShadow: 'rgba(102, 89, 76, 0.06) 0px 4px 20px'
+					border: '1px solid rgba(96, 75, 255, 0.2)',
+					background: 'rgba(255, 255, 255, 0.92)',
+					boxShadow: 'rgba(84, 84, 97, 0.06) 0px 4px 20px'
 				}}>
 					<div className="eyebrow mb-3">历史分析</div>
 					<h1
 						className="font-serif font-bold mb-2"
 						style={{
 							fontSize: 'clamp(28px, 4vw, 40px)',
-							color: '#1C1815',
+							color: '#101015',
 							lineHeight: 1.15,
 							letterSpacing: '-0.02em'
 						}}
@@ -140,7 +140,7 @@ export default function HistoryPage() {
 					</h1>
 					<p
 						className="font-sans text-sm mb-8"
-						style={{ color: '#66594C' }}
+						style={{ color: '#545461' }}
 					>
 						所有上传过的剧本分析报告，点击进入查看完整内容。
 					</p>
@@ -164,7 +164,7 @@ export default function HistoryPage() {
 				{isLoading ? (
 					<div
 						className="font-sans text-sm"
-						style={{ color: '#66594C' }}
+						style={{ color: '#545461' }}
 					>
 						正在加载…
 					</div>
@@ -175,13 +175,13 @@ export default function HistoryPage() {
 					>
 						<div
 							className="font-serif text-2xl mb-2"
-							style={{ color: '#1C1815' }}
+							style={{ color: '#101015' }}
 						>
 							还没有分析记录
 						</div>
 						<p
 							className="font-sans text-sm mb-6"
-							style={{ color: '#66594C' }}
+							style={{ color: '#545461' }}
 						>
 							上传你的第一个剧本。
 						</p>
@@ -248,15 +248,15 @@ function BatchToolbar(props: {
 			className="mb-6 flex items-center gap-3 flex-wrap"
 			style={{
 				padding: '10px 14px',
-				background: 'rgba(255,251,247,0.92)',
-				border: '1px solid rgba(184,68,60,0.18)',
+				background: 'rgba(255,255,255,0.92)',
+				border: '1px solid rgba(96,75,255,0.18)',
 				borderRadius: 10,
-				boxShadow: '0 4px 16px rgba(102,89,76,0.06)'
+				boxShadow: '0 4px 16px rgba(84,84,97,0.06)'
 			}}
 		>
 			<label
 				className="flex items-center gap-2 font-sans text-sm cursor-pointer"
-				style={{ color: '#1C1815' }}
+				style={{ color: '#101015' }}
 			>
 				<input
 					type="checkbox"
@@ -265,14 +265,14 @@ function BatchToolbar(props: {
 					style={{
 						width: 16,
 						height: 16,
-						accentColor: '#B8443C',
+						accentColor: '#604bff',
 						cursor: 'pointer'
 					}}
 				/>
 				全选
 			</label>
-			<span className="font-sans text-sm" style={{ color: '#66594C' }}>
-				已选 <b style={{ color: '#B8443C' }}>{props.selectedCount}</b> /{' '}
+			<span className="font-sans text-sm" style={{ color: '#545461' }}>
+				已选 <b style={{ color: '#604bff' }}>{props.selectedCount}</b> /{' '}
 				{props.total}
 			</span>
 			<div className="flex-1" />
@@ -294,8 +294,8 @@ function BatchToolbar(props: {
 					height: 32,
 					padding: '0 14px',
 					fontSize: 12.5,
-					color: '#B8443C',
-					borderColor: 'rgba(184,68,60,0.4)'
+					color: '#604bff',
+					borderColor: 'rgba(96,75,255,0.4)'
 				}}
 			>
 				批量删除
@@ -304,7 +304,7 @@ function BatchToolbar(props: {
 				type="button"
 				onClick={props.onExitSelection}
 				className="font-sans text-sm underline"
-				style={{ color: '#8B7B6A' }}
+				style={{ color: '#71717e' }}
 			>
 				取消
 			</button>
@@ -383,15 +383,15 @@ function HistoryCard({
 	const badge = isAnalyzing
 		? {
 			text: `进行中 ${activeTask!.progress}%`,
-			bg: 'rgba(184,68,60,0.95)'
+			bg: 'rgba(96,75,255,0.95)'
 		}
 		: (isCompleted || isDoneButNoScore)
 			? { text: '✓ 已完成', bg: 'rgba(70,130,90,0.92)' }
 			: isStopped
-				? { text: '⊘ 已停止', bg: 'rgba(102,89,76,0.85)' }
+				? { text: '⊘ 已停止', bg: 'rgba(84,84,97,0.85)' }
 				: isError
-					? { text: '⚠ 分析失败', bg: 'rgba(184,68,60,0.92)' }
-					: { text: '待分析', bg: 'rgba(102,89,76,0.85)' }
+					? { text: '⚠ 分析失败', bg: 'rgba(96,75,255,0.92)' }
+					: { text: '待分析', bg: 'rgba(84,84,97,0.85)' }
 
 	// 重试：用最近任务的 mode 触发新 task，并跳到分析进度页
 	async function handleRetry(e: React.MouseEvent) {
@@ -432,40 +432,40 @@ function HistoryCard({
 	// 卡片主题 token：深色（真实封面）/ 米色（缺省图）
 	const theme = hasCover
 		? {
-			cardBg: '#1C1815',
-			text: '#FFFBF5',
-			textSoft: 'rgba(255,251,247,0.78)',
+			cardBg: '#101015',
+			text: '#ffffff',
+			textSoft: 'rgba(255,255,255,0.78)',
 			titleShadow: '0 1px 4px rgba(0,0,0,0.5)',
 			scoreShadow: '0 2px 10px rgba(0,0,0,0.55)',
-			chipBg: 'rgba(255,251,247,0.25)',
-			chipBorder: 'rgba(255,251,247,0.3)',
-			badgeBorder: 'rgba(255,251,247,0.4)',
+			chipBg: 'rgba(255,255,255,0.25)',
+			chipBorder: 'rgba(255,255,255,0.3)',
+			badgeBorder: 'rgba(255,255,255,0.4)',
 			badgeShadow: '0 2px 6px rgba(0,0,0,0.2)',
 			overlay:
-				'linear-gradient(180deg, rgba(28,24,21,0.62) 0%, rgba(28,24,21,0) 28%, rgba(28,24,21,0) 45%, rgba(28,24,21,0.92) 100%)',
+				'linear-gradient(180deg, rgba(16,16,21,0.62) 0%, rgba(16,16,21,0) 28%, rgba(16,16,21,0) 45%, rgba(16,16,21,0.92) 100%)',
 			hoverOverlay:
-				'linear-gradient(180deg, rgba(28,24,21,0) 0%, rgba(28,24,21,0.88) 45%, rgba(28,24,21,0.96) 100%)',
-			hoverEyebrow: 'rgba(255,251,247,0.7)',
-			hoverText: 'rgba(255,251,247,0.92)',
-			secondaryBtnText: '#FFFBF5',
-			secondaryBtnBg: 'rgba(28,24,21,0.55)',
-			secondaryBtnBorder: 'rgba(255,251,247,0.3)'
+				'linear-gradient(180deg, rgba(16,16,21,0) 0%, rgba(16,16,21,0.88) 45%, rgba(16,16,21,0.96) 100%)',
+			hoverEyebrow: 'rgba(255,255,255,0.7)',
+			hoverText: 'rgba(255,255,255,0.92)',
+			secondaryBtnText: '#ffffff',
+			secondaryBtnBg: 'rgba(16,16,21,0.55)',
+			secondaryBtnBorder: 'rgba(255,255,255,0.3)'
 		}
 		: {
-			cardBg: '#F8F2E5',
-			text: '#1C1815',
-			textSoft: 'rgba(28,24,21,0.6)',
+			cardBg: '#f5f5fa',
+			text: '#101015',
+			textSoft: 'rgba(16,16,21,0.6)',
 			titleShadow: 'none',
 			scoreShadow: 'none',
 			chipBg: 'rgba(212,184,150,0.35)',
 			chipBorder: 'rgba(212,184,150,0.6)',
-			badgeBorder: 'rgba(255,251,247,0.45)',
+			badgeBorder: 'rgba(255,255,255,0.45)',
 			badgeShadow: 'none',
 			overlay: 'none',
 			hoverOverlay:
-				'linear-gradient(180deg, rgba(248,242,229,0) 0%, rgba(248,242,229,0.96) 45%, rgba(248,242,229,1) 100%)',
+				'linear-gradient(180deg, rgba(245,245,250,0) 0%, rgba(245,245,250,0.96) 45%, rgba(245,245,250,1) 100%)',
 			hoverEyebrow: 'rgba(93,64,55,0.7)',
-			hoverText: 'rgba(28,24,21,0.88)',
+			hoverText: 'rgba(16,16,21,0.88)',
 			secondaryBtnText: '#5D4037',
 			secondaryBtnBg: 'rgba(93,64,55,0.1)',
 			secondaryBtnBorder: 'rgba(93,64,55,0.3)'
@@ -481,14 +481,14 @@ function HistoryCard({
 		aspectRatio: '3 / 4',
 		background: theme.cardBg,
 		border: isSelected
-			? '2px solid #B8443C'
-			: `1px solid ${hovered ? 'rgba(184,68,60,0.5)' : 'rgba(102,89,76,0.1)'
+			? '2px solid #604bff'
+			: `1px solid ${hovered ? 'rgba(96,75,255,0.5)' : 'rgba(84,84,97,0.1)'
 			}`,
 		boxShadow: isSelected
-			? '0 0 0 3px rgba(184,68,60,0.22), 0 16px 40px rgba(28,24,21,0.28)'
+			? '0 0 0 3px rgba(96,75,255,0.22), 0 16px 40px rgba(16,16,21,0.28)'
 			: hovered
-				? '0 16px 40px rgba(28,24,21,0.28)'
-				: '0 2px 10px rgba(102,89,76,0.08)',
+				? '0 16px 40px rgba(16,16,21,0.28)'
+				: '0 2px 10px rgba(84,84,97,0.08)',
 		transform: hovered ? 'translateY(-3px)' : 'translateY(0)',
 		transition: 'all 240ms cubic-bezier(0.22,1,0.36,1)',
 		cursor: selectionMode ? 'pointer' : linkTo ? 'pointer' : 'default'
@@ -537,16 +537,16 @@ function HistoryCard({
 						height: 24,
 						borderRadius: 6,
 						border: isSelected
-							? '2px solid #B8443C'
-							: '2px solid rgba(255,251,247,0.7)',
+							? '2px solid #604bff'
+							: '2px solid rgba(255,255,255,0.7)',
 						background: isSelected
-							? '#B8443C'
-							: 'rgba(28,24,21,0.55)',
+							? '#604bff'
+							: 'rgba(16,16,21,0.55)',
 						display: 'flex',
 						alignItems: 'center',
 						justifyContent: 'center',
 						cursor: 'pointer',
-						color: '#FFFBF5',
+						color: '#ffffff',
 						fontSize: 14,
 						fontWeight: 700,
 						lineHeight: 1
@@ -622,7 +622,7 @@ function HistoryCard({
 									style={{
 										fontSize: 11,
 										padding: '2px 8px',
-										color: '#FFFBF5',
+										color: '#ffffff',
 										background: gradeColor,
 										border: `1px solid ${theme.badgeBorder}`,
 										letterSpacing: '0.08em',
@@ -655,8 +655,8 @@ function HistoryCard({
 							<span
 								className="rounded-full px-2 py-0.5 font-mono text-[10px] font-bold animate-pulse"
 								style={{
-									color: '#FFFBF5',
-									background: 'rgba(184,68,60,0.92)',
+									color: '#ffffff',
+									background: 'rgba(96,75,255,0.92)',
 									border: `1px solid ${theme.badgeBorder}`
 								}}
 							>
@@ -668,7 +668,7 @@ function HistoryCard({
 							<span
 								className="rounded-full px-2 py-0.5 font-mono text-[10px] font-bold"
 								style={{
-									color: '#FFFBF5',
+									color: '#ffffff',
 									background: badge.bg,
 									border: `1px solid ${theme.badgeBorder}`
 								}}
@@ -712,9 +712,9 @@ function HistoryCard({
 							disabled={retryMutation.isPending}
 							className="rounded-full px-3 py-1 font-bold transition-colors"
 							style={{
-								color: '#FFFBF5',
-								background: 'rgba(184,68,60,0.92)',
-								border: '1px solid rgba(255,251,247,0.4)',
+								color: '#ffffff',
+								background: 'rgba(96,75,255,0.92)',
+								border: '1px solid rgba(255,255,255,0.4)',
 								opacity: retryMutation.isPending ? 0.6 : 1,
 								cursor: retryMutation.isPending
 									? 'wait'
@@ -841,11 +841,11 @@ function HistoryCard({
 
 // 评级颜色：按分数分档（≥80 红 A / ≥70 棕 B / ≥60 灰 C / <60 深灰 D）
 function getGradeColor(score?: number): string {
-	if (score === undefined) return '#8B7B6A'
-	if (score >= 80) return '#B8443C'
+	if (score === undefined) return '#71717e'
+	if (score >= 80) return '#604bff'
 	if (score >= 70) return '#9A6B4F'
-	if (score >= 60) return '#8B7B6A'
-	return '#66594C'
+	if (score >= 60) return '#71717e'
+	return '#545461'
 }
 
 // 从报告 markdown 提取简介

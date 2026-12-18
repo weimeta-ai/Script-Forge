@@ -70,7 +70,7 @@ export function AnimatedProgress({
 	const trackStyle: CSSProperties = {
 		height,
 		borderRadius: '999px',
-		background: 'rgba(102,89,76,0.08)',
+		background: 'rgba(84,84,97,0.08)',
 		overflow: 'hidden',
 		position: 'relative',
 		...style,
@@ -92,8 +92,8 @@ export function AnimatedProgress({
 					height: '100%',
 					borderRadius: '999px',
 					background: isError
-						? '#B8443C'
-						: 'linear-gradient(90deg, #B8443C 0%, #C95A4F 55%, #E6B58A 100%)',
+						? '#604bff'
+						: 'linear-gradient(90deg, #604bff 0%, #5541eb 55%, #E6B58A 100%)',
 					position: 'relative',
 					overflow: 'hidden',
 				}}

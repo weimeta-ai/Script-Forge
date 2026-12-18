@@ -87,7 +87,7 @@
 	height: 32px;
 	border-radius: 6px;
 	border: 1px solid var(--color-border);
-	background-color: rgb(245 239 226 / 60%);
+	background-color: rgb(243 243 247 / 60%);
 	color: var(--color-text-muted);
 	cursor: pointer;
 	transition: all 0.15s;
@@ -139,7 +139,7 @@
 	padding: 0 10px;
 	border-radius: 4px;
 	border: 1px solid var(--color-border);
-	background-color: rgb(245 239 226 / 60%);
+	background-color: rgb(243 243 247 / 60%);
 	color: var(--color-text-muted);
 	font-size: var(--text-xs);
 	cursor: pointer;

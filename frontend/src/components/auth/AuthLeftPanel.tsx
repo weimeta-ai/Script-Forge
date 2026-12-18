@@ -3,7 +3,7 @@
 // 职责（SOLID-S）：仅负责左栏视觉呈现
 //   - 拉取后台上传的启用轮播（useActiveBanners）
 //   - 三态渲染：有数据 → LoginCarousel；加载中 → Loader2；空 → 静态 loginBg 兜底
-//   - 底部品牌信息条（v1.0 · © 唯元剧创）
+//   - 底部品牌信息条（v1.0 · © WeiTV 唯元剧创智能体）
 // =============================================================================
 
 import { Loader2 } from 'lucide-react';
@@ -16,7 +16,7 @@ export function AuthLeftPanel() {
 
 	return (
 		<section
-			className="panel-paper lg:min-h-[calc(100vh-48px)]"
+			className="panel-paper hidden md:block lg:min-h-[calc(100vh-48px)]"
 			style={{
 				margin: '10px',
 				padding: '28px 30px',
@@ -40,8 +40,8 @@ export function AuthLeftPanel() {
 					style={{
 						minHeight: '280px',
 						borderRadius: '16px',
-						border: '1px solid rgba(102,89,76,0.12)',
-						boxShadow: '0 12px 32px -14px rgba(28,24,21,0.22)',
+						border: '1px solid rgba(84,84,97,0.12)',
+						boxShadow: '0 12px 32px -14px rgba(16,16,21,0.22)',
 					}}
 				>
 					{banners && banners.length > 0 ? (
@@ -49,7 +49,7 @@ export function AuthLeftPanel() {
 					) : bannersLoading ? (
 						<div
 							className="absolute inset-0 flex items-center justify-center"
-							style={{ background: 'rgba(28,24,21,0.04)' }}
+							style={{ background: 'rgba(16,16,21,0.04)' }}
 						>
 							<Loader2
 								size={28}
@@ -70,7 +70,7 @@ export function AuthLeftPanel() {
 								className="absolute inset-0"
 								style={{
 									background:
-										'linear-gradient(180deg, transparent 55%, rgba(28,24,21,0.22) 100%)',
+										'linear-gradient(180deg, transparent 55%, rgba(16,16,21,0.22) 100%)',
 									pointerEvents: 'none',
 								}}
 							/>
@@ -83,11 +83,11 @@ export function AuthLeftPanel() {
 					className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-6 text-[11px]"
 					style={{
 						color: 'var(--color-text-subtle)',
-						borderTop: '1px solid rgba(102,89,76,0.08)',
+						borderTop: '1px solid rgba(84,84,97,0.08)',
 					}}
 				>
 					<span>v1.0 · 专为剧本审片流程打造</span>
-					<span>© 唯元剧创</span>
+					<span>© WeiTV 唯元剧创智能体</span>
 				</div>
 			</div>
 		</section>

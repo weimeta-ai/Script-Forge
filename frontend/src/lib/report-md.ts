@@ -71,11 +71,11 @@ function isGenericReportHeading(text: string): boolean {
 
 // 评级颜色映射（与 p00 gradeColor 一致）
 export function gradeColor(grade?: string | null): string {
-	if (!grade) return '#B8443C';
-	if (grade.startsWith('S')) return '#B8443C';
-	if (grade.startsWith('A')) return '#B8443C';
-	if (grade.startsWith('B')) return '#7F6B5B';
-	if (grade.startsWith('C')) return '#B8443C';
-	if (grade.startsWith('D')) return '#B8443C';
-	return '#B8443C';
+	if (!grade) return '#604bff';
+	if (grade.startsWith('S')) return '#604bff';
+	if (grade.startsWith('A')) return '#604bff';
+	if (grade.startsWith('B')) return '#626270';
+	if (grade.startsWith('C')) return '#604bff';
+	if (grade.startsWith('D')) return '#604bff';
+	return '#604bff';
 }

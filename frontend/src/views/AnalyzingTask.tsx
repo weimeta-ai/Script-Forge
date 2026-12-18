@@ -322,8 +322,8 @@ export default function AnalyzingTaskPage() {
 								className="rounded-full px-3 py-1 text-[11px] font-sans"
 								style={{
 									color: 'var(--color-primary)',
-									background: 'rgba(184,68,60,0.08)',
-									border: '1px solid rgba(184,68,60,0.14)'
+									background: 'rgba(96,75,255,0.08)',
+									border: '1px solid rgba(96,75,255,0.14)'
 								}}
 							>
 								{heroTag}
@@ -344,7 +344,7 @@ export default function AnalyzingTaskPage() {
 								className="rounded-full px-3 py-1"
 								style={{
 									background: 'rgba(255,255,255,0.74)',
-									border: '1px solid rgba(102,89,76,0.08)'
+									border: '1px solid rgba(84,84,97,0.08)'
 								}}
 							>
 								当前阶段：
@@ -360,7 +360,7 @@ export default function AnalyzingTaskPage() {
 								className="rounded-full px-3 py-1"
 								style={{
 									background: 'rgba(255,255,255,0.74)',
-									border: '1px solid rgba(102,89,76,0.08)'
+									border: '1px solid rgba(84,84,97,0.08)'
 								}}
 							>
 								当前文件：
@@ -400,8 +400,8 @@ export default function AnalyzingTaskPage() {
 								showStripes
 								showEdgeGlow
 								style={{
-									background: 'rgba(102,89,76,0.10)',
-									border: '1px solid rgba(102,89,76,0.08)'
+									background: 'rgba(84,84,97,0.10)',
+									border: '1px solid rgba(84,84,97,0.08)'
 								}}
 							/>
 							{/* 停止按钮：running/pending 显示 */}
@@ -474,10 +474,10 @@ export default function AnalyzingTaskPage() {
 												background: isRunning
 													? 'var(--color-primary)'
 													: isDone
-														? 'rgba(184,68,60,0.10)'
+														? 'rgba(96,75,255,0.10)'
 														: isError
-															? 'rgba(184,68,60,0.06)'
-															: 'rgba(102,89,76,0.04)',
+															? 'rgba(96,75,255,0.06)'
+															: 'rgba(84,84,97,0.04)',
 												color: isRunning
 													? '#fff'
 													: isDone
@@ -488,13 +488,13 @@ export default function AnalyzingTaskPage() {
 												border: `1px solid ${isRunning
 													? 'var(--color-primary)'
 													: isDone
-														? 'rgba(184,68,60,0.22)'
+														? 'rgba(96,75,255,0.22)'
 														: isError
-															? 'rgba(184,68,60,0.20)'
-															: 'rgba(102,89,76,0.08)'
+															? 'rgba(96,75,255,0.20)'
+															: 'rgba(84,84,97,0.08)'
 													}`,
 												boxShadow: isRunning
-													? '0 0 0 3px rgba(184,68,60,0.12)'
+													? '0 0 0 3px rgba(96,75,255,0.12)'
 													: 'none'
 											}}
 										>
@@ -523,7 +523,7 @@ export default function AnalyzingTaskPage() {
 							style={{
 								height: 1,
 								background:
-									'rgba(102,89,76,0.08)'
+									'rgba(84,84,97,0.08)'
 							}}
 						/>
 						<div className="grid grid-cols-3 gap-2">
@@ -660,8 +660,8 @@ export default function AnalyzingTaskPage() {
 								className="mt-5 rounded-[12px] px-4 py-3 font-sans text-sm"
 								style={{
 									color: 'var(--color-primary)',
-									background: 'rgba(184,68,60,0.08)',
-									border: '1px solid rgba(184,68,60,0.14)'
+									background: 'rgba(96,75,255,0.08)',
+									border: '1px solid rgba(96,75,255,0.14)'
 								}}
 							>
 								{errMessage}
@@ -704,8 +704,8 @@ export default function AnalyzingTaskPage() {
 								className="mt-5 rounded-[12px] px-4 py-3 font-sans text-sm"
 								style={{
 									color: 'var(--color-text-muted)',
-									background: 'rgba(102,89,76,0.06)',
-									border: '1px solid rgba(102,89,76,0.12)'
+									background: 'rgba(84,84,97,0.06)',
+									border: '1px solid rgba(84,84,97,0.12)'
 								}}
 							>
 								已停止分析
@@ -763,12 +763,12 @@ function NodeCard({
 				padding: '12px 16px 14px',
 				borderRadius: '14px',
 				border: isRunning
-					? '1px solid rgba(184,68,60,0.14)'
+					? '1px solid rgba(96,75,255,0.14)'
 					: isDone
-						? '1px solid rgba(184,68,60,0.14)'
+						? '1px solid rgba(96,75,255,0.14)'
 						: isError
-							? '1px solid rgba(184,68,60,0.24)'
-							: '1px solid rgba(102,89,76,0.10)',
+							? '1px solid rgba(96,75,255,0.24)'
+							: '1px solid rgba(84,84,97,0.10)',
 				background: 'rgba(250,246,239,0.72)',
 				boxShadow: 'none',
 				marginBottom: isLast ? 0 : 12
@@ -790,8 +790,8 @@ function NodeCard({
 								: 'var(--color-text-subtle)',
 						background:
 							isError || isDone || isRunning
-								? 'rgba(184,68,60,0.08)'
-								: 'rgba(102,89,76,0.06)'
+								? 'rgba(96,75,255,0.08)'
+								: 'rgba(84,84,97,0.06)'
 					}}
 				>
 					{isError
@@ -851,8 +851,8 @@ function TimelineCard({
 			: item.tone === 'running'
 				? 'var(--color-primary)'
 				: item.tone === 'done'
-					? 'rgba(184,68,60,0.55)'
-					: '#A89A8A'
+					? 'rgba(96,75,255,0.55)'
+					: '#767683'
 	const isPulsing = item.tone === 'running'
 
 	return (
@@ -886,7 +886,7 @@ function TimelineCard({
 						background: nodeColor,
 						marginTop: '6px',
 						boxShadow: isPulsing
-							? '0 0 0 4px rgba(184,68,60,0.12)'
+							? '0 0 0 4px rgba(96,75,255,0.12)'
 							: 'none',
 						animation: isPulsing
 							? 'timeline-pulse 1.6s ease-in-out infinite'
@@ -902,7 +902,7 @@ function TimelineCard({
 							top: '14px',
 							bottom: '-10px',
 							width: '1px',
-							background: 'rgba(102,89,76,0.14)',
+							background: 'rgba(84,84,97,0.14)',
 							left: '50%',
 							transform: 'translateX(-50%)',
 						}}
@@ -937,7 +937,7 @@ function MetricCard({ label, value }: { label: string; value: string }) {
 				padding: '12px 14px',
 				borderRadius: '12px',
 				background: 'rgba(255,255,255,0.72)',
-				border: '1px solid rgba(102,89,76,0.08)'
+				border: '1px solid rgba(84,84,97,0.08)'
 			}}
 		>
 			<div

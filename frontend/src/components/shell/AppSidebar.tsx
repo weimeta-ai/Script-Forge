@@ -71,16 +71,12 @@ export function AppSidebar({
 		>
 			{/* 品牌 */}
 			<div className={styles.header}>
-				<div
-					className={styles.brandMark}
-					title={collapsed ? '唯元智创AI爆款猎人' : undefined}
-				>
-					W
-				</div>
-				{!collapsed && (
+				{collapsed ? (
+					<img src="/favicon.svg" width="32" height="32" alt="WeiTV" title="WeiTV 唯元剧创智能体" />
+				) : (
 					<div className={styles.brandText}>
-						<span className={styles.brandName}>唯元剧创</span>
-						<span className={styles.brandSub}>短剧预测</span>
+						<img src="/weitv.svg" width="115" height="25" alt="WeiTV" />
+						<span className={styles.brandName}>唯元剧创智能体</span>
 					</div>
 				)}
 			</div>

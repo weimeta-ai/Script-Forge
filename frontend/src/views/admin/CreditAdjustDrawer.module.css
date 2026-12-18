@@ -30,7 +30,7 @@
 	justify-content: space-between;
 	padding: 16px 20px;
 	border-bottom: 1px solid var(--color-border);
-	background: linear-gradient(135deg, rgb(255 252 246 / 80%) 0%, var(--color-surface) 100%);
+	background: linear-gradient(135deg, rgb(255 255 255 / 80%) 0%, var(--color-surface) 100%);
 }
 
 .headerLeft {
@@ -46,7 +46,7 @@
 	width: 36px;
 	height: 36px;
 	border-radius: 8px;
-	background-color: rgb(230 74 25 / 10%);
+	background-color: rgb(96 75 255 / 10%);
 	color: var(--color-primary);
 }
 
@@ -101,7 +101,7 @@
 	gap: 14px;
 	padding: 18px 20px;
 	border-bottom: 1px solid var(--color-border);
-	background-color: rgb(255 252 246 / 60%);
+	background-color: rgb(255 255 255 / 60%);
 }
 
 .userCardLoading,
@@ -127,7 +127,7 @@
 	width: 44px;
 	height: 44px;
 	border-radius: 50%;
-	background: linear-gradient(135deg, rgb(230 74 25) 0%, rgb(255 122 77) 100%);
+	background: linear-gradient(135deg, rgb(96 75 255) 0%, rgb(104 84 255) 100%);
 	color: white;
 	font-size: 18px;
 	font-weight: var(--fw-bold);
@@ -232,7 +232,7 @@
 .tabActive {
 	background-color: var(--color-surface);
 	color: var(--color-primary);
-	box-shadow: 0 1px 3px rgb(60 40 20 / 8%);
+	box-shadow: 0 1px 3px rgb(32 32 44 / 8%);
 }
 
 .field {
@@ -276,16 +276,16 @@
 }
 
 .quickBtn:hover {
-	border-color: rgb(230 74 25 / 40%);
+	border-color: rgb(96 75 255 / 40%);
 	color: var(--color-primary);
-	background-color: rgb(230 74 25 / 4%);
+	background-color: rgb(96 75 255 / 4%);
 }
 
 .quickBtnActive {
 	border-color: var(--color-primary);
 	color: var(--color-primary);
-	background-color: rgb(230 74 25 / 8%);
-	box-shadow: 0 0 0 3px rgb(230 74 25 / 12%);
+	background-color: rgb(96 75 255 / 8%);
+	box-shadow: 0 0 0 3px rgb(96 75 255 / 12%);
 }
 
 .amountInput,
@@ -314,7 +314,7 @@
 .input:focus {
 	outline: none;
 	border-color: var(--color-primary);
-	box-shadow: 0 0 0 3px rgb(230 74 25 / 12%);
+	box-shadow: 0 0 0 3px rgb(96 75 255 / 12%);
 }
 
 /* ========== 余额预览卡 ========== */
@@ -326,7 +326,7 @@
 	padding: 14px 16px;
 	border-radius: 10px;
 	border: 1px solid var(--color-border);
-	background-color: rgb(255 252 246 / 60%);
+	background-color: rgb(255 255 255 / 60%);
 }
 
 .previewCardDanger {
@@ -593,9 +593,9 @@
 	justify-content: center;
 	gap: 6px;
 	padding: 10px 14px;
-	border: 1px solid rgb(230 74 25 / 40%);
+	border: 1px solid rgb(96 75 255 / 40%);
 	border-radius: 8px;
-	background: linear-gradient(135deg, rgb(230 74 25) 0%, rgb(255 122 77) 100%);
+	background: linear-gradient(135deg, rgb(96 75 255) 0%, rgb(104 84 255) 100%);
 	color: white;
 	font-family: inherit;
 	font-size: var(--text-sm);
@@ -606,7 +606,7 @@
 
 .submitBtn:hover:not(:disabled) {
 	transform: translateY(-1px);
-	box-shadow: 0 6px 14px -4px rgb(230 74 25 / 40%);
+	box-shadow: 0 6px 14px -4px rgb(96 75 255 / 40%);
 }
 
 .submitBtn:disabled {
@@ -661,7 +661,7 @@
 .confirmHeader {
 	padding: 16px 20px;
 	border-bottom: 1px solid var(--color-border);
-	background-color: rgb(255 252 246 / 60%);
+	background-color: rgb(255 255 255 / 60%);
 }
 
 .confirmHeader h3 {

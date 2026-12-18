@@ -107,9 +107,9 @@ function FullBar({
 				marginBottom: 20,
 				padding: '14px 22px',
 				borderRadius: 14,
-				background: 'rgba(255,251,247,0.96)',
-				border: '1px solid rgba(184,68,60,0.12)',
-				boxShadow: '0 6px 24px rgba(102,89,76,0.08)',
+				background: 'rgba(255,255,255,0.96)',
+				border: '1px solid rgba(96,75,255,0.12)',
+				boxShadow: '0 6px 24px rgba(84,84,97,0.08)',
 				display: 'flex',
 				alignItems: 'center',
 				gap: 22,
@@ -121,7 +121,7 @@ function FullBar({
 				style={{
 					fontSize: 11,
 					letterSpacing: '0.18em',
-					color: '#8B7B6A',
+					color: '#71717e',
 					textTransform: 'uppercase',
 				}}
 			>
@@ -175,10 +175,10 @@ function FullBar({
 										fontSize: 13,
 										fontWeight: isCurrent ? 600 : 500,
 										color: isCurrent
-											? '#1C1815'
+											? '#101015'
 											: state === 'done'
-												? '#66594C'
-												: '#8B7B6A',
+												? '#545461'
+												: '#71717e',
 									}}
 								>
 									{PHASE_LABEL[phase]}
@@ -224,9 +224,9 @@ function FullBar({
 									width: 6,
 									height: 6,
 									borderRadius: '50%',
-									background: '#B8443C',
+									background: '#604bff',
 									marginLeft: 2,
-									boxShadow: '0 0 0 3px rgba(184,68,60,0.18)',
+									boxShadow: '0 0 0 3px rgba(96,75,255,0.18)',
 									animation:
 										'pipeline-pulse 1.4s ease-out infinite',
 								}}
@@ -289,20 +289,20 @@ function CompactBar({
 	const palette =
 		theme === 'dark'
 			? {
-				labelCurrent: '#FFFBF5',
-				labelDone: 'rgba(255,251,247,0.92)',
-				labelPending: 'rgba(255,251,247,0.72)',
-				monoCurrent: '#FFB8A8',
-				monoDone: 'rgba(255,251,247,0.78)',
-				monoPending: 'rgba(255,251,247,0.65)',
+				labelCurrent: '#ffffff',
+				labelDone: 'rgba(255,255,255,0.92)',
+				labelPending: 'rgba(255,255,255,0.72)',
+				monoCurrent: '#c5bfff',
+				monoDone: 'rgba(255,255,255,0.78)',
+				monoPending: 'rgba(255,255,255,0.65)',
 			}
 			: {
-				labelCurrent: '#1C1815',
-				labelDone: '#66594C',
-				labelPending: '#8B7B6A',
-				monoCurrent: '#C95A4F',
-				monoDone: '#8B7B6A',
-				monoPending: '#A89A8A',
+				labelCurrent: '#101015',
+				labelDone: '#545461',
+				labelPending: '#71717e',
+				monoCurrent: '#5541eb',
+				monoDone: '#71717e',
+				monoPending: '#767683',
 			};
 
 	// 横向单行圆点布局：5 圆点 + 连线 + 右侧当前阶段文字
@@ -456,16 +456,16 @@ function Dot({
 	const dim = size === 'sm' ? 10 : 14;
 	const color =
 		state === 'done'
-			? '#B8443C'
+			? '#604bff'
 			: state === 'running'
-				? '#C95A4F'
-				: '#A89A8A';
+				? '#5541eb'
+				: '#767683';
 	const ringColor =
 		state === 'done'
-			? 'rgba(184,68,60,0.18)'
+			? 'rgba(96,75,255,0.18)'
 			: state === 'running'
-				? 'rgba(201,90,79,0.22)'
-				: 'rgba(168,154,138,0.18)';
+				? 'rgba(85,65,235,0.22)'
+				: 'rgba(118,118,131,0.18)';
 
 	return (
 		<span
@@ -515,7 +515,7 @@ function Connector({ size = 'md' }: { size?: 'sm' | 'md' }) {
 				minWidth: size === 'sm' ? 12 : 24,
 				maxWidth: size === 'sm' ? 24 : 60,
 				background:
-					'linear-gradient(90deg, rgba(184,68,60,0.32), rgba(168,154,138,0.24))',
+					'linear-gradient(90deg, rgba(96,75,255,0.32), rgba(118,118,131,0.24))',
 				borderRadius: h,
 				margin: size === 'sm' ? '0 4px' : '0 8px',
 			}}

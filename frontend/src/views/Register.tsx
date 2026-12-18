@@ -156,7 +156,7 @@ export default function Register() {
 							<button
 								type="button"
 								onClick={() => setShowPwd(!showPwd)}
-								className="absolute right-2.5 top-1/2 flex -translate-y-1/2 items-center justify-center rounded-md px-1.5 py-1.5 transition-colors hover:bg-[rgba(184,68,60,0.08)]"
+								className="absolute right-2.5 top-1/2 flex -translate-y-1/2 items-center justify-center rounded-md px-1.5 py-1.5 transition-colors hover:bg-[rgba(96,75,255,0.08)]"
 								style={{ color: 'var(--color-text-subtle)' }}
 								aria-label={showPwd ? '隐藏密码' : '显示密码'}
 							>
@@ -201,8 +201,8 @@ export default function Register() {
 							className="rounded-[10px] px-3 py-2 font-sans text-sm"
 							style={{
 								color: 'var(--color-primary)',
-								background: 'rgba(184,68,60,0.08)',
-								border: '1px solid rgba(184,68,60,0.18)',
+								background: 'rgba(96,75,255,0.08)',
+								border: '1px solid rgba(96,75,255,0.18)',
 								borderLeft: '3px solid var(--color-primary)',
 							}}
 						>

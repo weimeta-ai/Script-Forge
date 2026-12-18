@@ -34,7 +34,8 @@ export function AuthFormCard({ eyebrow, title, subtitle, children }: AuthFormCar
 				{/* 头部：Logo + 标题 */}
 				<div className="mb-8 text-center">
 
-					<div className="eyebrow mb-2">{eyebrow}</div>
+					<img className="mx-auto mb-3" src="/weitv.svg" width="138" height="30" alt="WeiTV" />
+					<div className="mb-6 text-sm font-semibold tracking-wider">{eyebrow}</div>
 					<h2
 						className="font-serif text-[30px] font-bold"
 						style={{
@@ -61,10 +62,10 @@ export function AuthFormCard({ eyebrow, title, subtitle, children }: AuthFormCar
 					className="mt-6 flex items-center justify-between pt-5 text-[11px]"
 					style={{
 						color: 'var(--color-text-subtle)',
-						borderTop: '1px solid rgba(102,89,76,0.08)',
+						borderTop: '1px solid rgba(84,84,97,0.08)',
 					}}
 				>
-					<span>© 唯元剧创</span>
+					<span>© WeiTV 唯元剧创智能体</span>
 					<div className="flex gap-3">
 						<span style={{ opacity: 0.6 }}>隐私</span>
 						<span style={{ opacity: 0.6 }}>条款</span>

@@ -376,7 +376,7 @@ function BatchToolbar({
 				marginBottom: 12,
 				borderRadius: 12,
 				background: 'rgba(255,255,255,0.72)',
-				border: '1px solid rgba(102,89,76,0.12)',
+				border: '1px solid rgba(84,84,97,0.12)',
 			}}
 		>
 			{/* 行 1：选择 + 主操作 */}
@@ -395,7 +395,7 @@ function BatchToolbar({
 						gap: 6,
 						cursor: 'pointer',
 						fontSize: 13,
-						color: '#1C1815',
+						color: '#101015',
 					}}
 				>
 					<input
@@ -408,7 +408,7 @@ function BatchToolbar({
 					/>
 					<span>全选</span>
 				</label>
-				<span style={{ fontSize: 12, color: '#8B7B6A' }}>
+				<span style={{ fontSize: 12, color: '#71717e' }}>
 					已选 {selectedCount} / 共 {total} 项
 				</span>
 
@@ -439,7 +439,7 @@ function BatchToolbar({
 					onClick={onBatchDelete}
 					disabled={noSelection || batchPending}
 					title="批量删除选中项"
-					style={{ color: '#B8443C' }}
+					style={{ color: '#604bff' }}
 				>
 					<Trash2 strokeWidth={2} size={14} />
 					批量删除
@@ -450,7 +450,7 @@ function BatchToolbar({
 					style={{
 						width: 1,
 						alignSelf: 'stretch',
-						background: 'rgba(102,89,76,0.16)',
+						background: 'rgba(84,84,97,0.16)',
 					}}
 				/>
 
@@ -634,7 +634,7 @@ function UploadCard() {
 							padding: '8px 10px',
 							borderRadius: 10,
 							background: 'rgba(255,255,255,0.6)',
-							border: '1px solid rgba(102,89,76,0.08)',
+							border: '1px solid rgba(84,84,97,0.08)',
 						}}
 					>
 						{selectedFiles.map((file, idx) => (
@@ -646,7 +646,7 @@ function UploadCard() {
 									justifyContent: 'space-between',
 									gap: 8,
 									fontSize: 13,
-									color: '#1C1815',
+									color: '#101015',
 								}}
 							>
 								<span
@@ -658,7 +658,7 @@ function UploadCard() {
 									title={file.name}
 								>
 									{file.name}{' '}
-									<span style={{ color: '#8B7B6A' }}>
+									<span style={{ color: '#71717e' }}>
 										({(file.size / 1024).toFixed(1)} KB)
 									</span>
 								</span>
@@ -671,7 +671,7 @@ function UploadCard() {
 										border: 'none',
 										background: 'transparent',
 										cursor: isUploading ? 'not-allowed' : 'pointer',
-										color: '#8B7B6A',
+										color: '#71717e',
 										display: 'flex',
 										padding: 2,
 									}}
@@ -688,7 +688,7 @@ function UploadCard() {
 									border: 'none',
 									background: 'transparent',
 									cursor: 'pointer',
-									color: '#8B7B6A',
+									color: '#71717e',
 									fontSize: 12,
 									padding: 0,
 									textAlign: 'left',
@@ -726,7 +726,7 @@ function UploadCard() {
 							style={{
 								height: 4,
 								borderRadius: 2,
-								background: 'rgba(102,89,76,0.12)',
+								background: 'rgba(84,84,97,0.12)',
 								overflow: 'hidden',
 							}}
 						>
@@ -734,7 +734,7 @@ function UploadCard() {
 								style={{
 									width: `${progress.total === 0 ? 0 : (progress.done / progress.total) * 100}%`,
 									height: '100%',
-									background: '#B8443C',
+									background: '#604bff',
 									transition: 'width 240ms ease',
 								}}
 							/>
@@ -873,10 +873,10 @@ function BannerRow({
 				borderRadius: 12,
 				background: 'rgba(255,255,255,0.72)',
 				border: selected
-					? '1px solid rgba(184,68,60,0.42)'
-					: '1px solid rgba(102,89,76,0.08)',
+					? '1px solid rgba(96,75,255,0.42)'
+					: '1px solid rgba(84,84,97,0.08)',
 				opacity: banner.isActive ? 1 : 0.55,
-				boxShadow: selected ? '0 0 0 3px rgba(184,68,60,0.06)' : 'none',
+				boxShadow: selected ? '0 0 0 3px rgba(96,75,255,0.06)' : 'none',
 				transition: 'border-color 200ms ease, box-shadow 200ms ease',
 			}}
 		>
@@ -905,7 +905,7 @@ function BannerRow({
 						height: 56,
 						objectFit: 'cover',
 						borderRadius: 8,
-						border: '1px solid rgba(102,89,76,0.12)',
+						border: '1px solid rgba(84,84,97,0.12)',
 					}}
 				/>
 			</a>
@@ -924,7 +924,7 @@ function BannerRow({
 						gap: 10,
 						alignItems: 'center',
 						fontSize: 12,
-						color: '#8B7B6A',
+						color: '#71717e',
 					}}
 				>
 					<label style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
@@ -950,7 +950,7 @@ function BannerRow({
 							display: 'flex',
 							gap: 6,
 							alignItems: 'center',
-							color: '#B8443C',
+							color: '#604bff',
 							fontSize: 12,
 						}}
 					>
@@ -990,7 +990,7 @@ function BannerRow({
 					onClick={handleDelete}
 					disabled={isDeleting}
 					title="删除"
-					style={{ color: '#B8443C' }}
+					style={{ color: '#604bff' }}
 				>
 					{isDeleting ? (
 						<Loader2 className={styles.spinner} />

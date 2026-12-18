@@ -14,27 +14,27 @@ interface Props {
 function getColors(status: BookAnimStatus) {
 	if (status === 'error') {
 		return {
-			pageFill: '#fdf6ec',
-			pageStroke: 'rgba(184,68,60,0.45)',
-			spineColor: 'rgba(184,68,60,0.55)',
-			textColor: 'rgba(184,68,60,0.35)',
+			pageFill: '#f9f9fb',
+			pageStroke: 'rgba(96,75,255,0.45)',
+			spineColor: 'rgba(96,75,255,0.55)',
+			textColor: 'rgba(96,75,255,0.35)',
 			frameColor: '#7a2e29'
 		}
 	}
 	if (status === 'canceled') {
 		return {
-			pageFill: '#f5efe6',
-			pageStroke: 'rgba(102,89,76,0.2)',
-			spineColor: 'rgba(102,89,76,0.25)',
-			textColor: 'rgba(102,89,76,0.22)',
-			frameColor: '#a89a8a'
+			pageFill: '#f6f6fa',
+			pageStroke: 'rgba(84,84,97,0.2)',
+			spineColor: 'rgba(84,84,97,0.25)',
+			textColor: 'rgba(84,84,97,0.22)',
+			frameColor: '#767683'
 		}
 	}
 	return {
-		pageFill: '#fdf6ec',
-		pageStroke: 'rgba(184,68,60,0.18)',
-		spineColor: 'rgba(184,68,60,0.32)',
-		textColor: 'rgba(102,89,76,0.3)',
+		pageFill: '#f9f9fb',
+		pageStroke: 'rgba(96,75,255,0.18)',
+		spineColor: 'rgba(96,75,255,0.32)',
+		textColor: 'rgba(84,84,97,0.3)',
 		frameColor: '#8b6f5a'
 	}
 }
@@ -74,7 +74,7 @@ export function MagnifierBookAnimation({ status }: Props) {
 				cy={162}
 				rx={96}
 				ry={4}
-				fill="rgba(102,89,76,0.1)"
+				fill="rgba(84,84,97,0.1)"
 			/>
 
 			{/* 书脊厚度（左侧暗色边） */}
@@ -216,7 +216,7 @@ export function MagnifierBookAnimation({ status }: Props) {
 					transition={{ duration: 0.32, ease: easeSnappy }}
 					style={{ transformOrigin: '225px 42px' }}
 				>
-					<circle cx={225} cy={42} r={15} fill="#B8443C" />
+					<circle cx={225} cy={42} r={15} fill="#604bff" />
 					<path
 						d="M 218.5 42 L 223 46.5 L 231.5 38"
 						stroke="white"
@@ -236,7 +236,7 @@ export function MagnifierBookAnimation({ status }: Props) {
 					transition={{ duration: 0.32, ease: easeSnappy }}
 					style={{ transformOrigin: '225px 42px' }}
 				>
-					<circle cx={225} cy={42} r={15} fill="#B8443C" />
+					<circle cx={225} cy={42} r={15} fill="#604bff" />
 					<path
 						d="M 220 37.5 L 230 46.5 M 230 37.5 L 220 46.5"
 						stroke="white"

@@ -6,7 +6,7 @@
 // 设计要点：
 //   - 单例浏览器：首次调用 fork，后续复用，避免每次 2-5s 启动开销
 //   - 内联 CSS：不依赖外部样式文件，PDF 离线自包含
-//   - 朱砂主题：与前端 Report.tsx 视觉系统一致（主色 #B8443C）
+//   - 品牌紫主题：与前端 Report.tsx 视觉系统一致（主色 #604bff）
 //   - A4 纸张：标准打印尺寸，含页边距
 //   - executablePath 策略：优先环境变量 → 系统已装 Chrome → puppeteer 自带
 //     本机零下载复用 macOS Chrome；生产环境通过 PUPPETEER_EXECUTABLE_PATH 配置
@@ -101,7 +101,7 @@ export async function renderReportPdf(input: PdfInput): Promise<Buffer> {
 }
 
 // =============================================================================
-// HTML 模板构建（对齐前端 Report.tsx 视觉：朱砂主题 + Hero + 评分卡 + MetaCard）
+// HTML 模板构建（对齐前端 Report.tsx 视觉：品牌紫主题 + Hero + 评分卡 + MetaCard）
 // =============================================================================
 
 // Hero 区固定副标题（用户指定）
@@ -109,9 +109,9 @@ const HERO_SUBTITLE = 'AI 智能诊断·商业适配度·结构风险·变现潜
 
 // 评级颜色映射（与前端 lib/report-md.ts gradeColor 一致）
 function gradeColor(grade?: string | null): string {
-  if (!grade) return '#B8443C'
-  if (grade.startsWith('B')) return '#7F6B5B'
-  return '#B8443C'
+  if (!grade) return '#604bff'
+  if (grade.startsWith('B')) return '#626270'
+  return '#604bff'
 }
 
 function buildHtml(input: PdfInput): string {
@@ -184,10 +184,10 @@ function buildHtml(input: PdfInput): string {
       margin: 0;
       padding: 0;
       font-family: "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
-      color: #1C1815;
+      color: #101015;
       line-height: 1.7;
       font-size: 14px;
-      background: #FFFBF5;
+      background: #ffffff;
     }
 
     /* ===== 唯元剧创水印（fixed：每页重复，斜向平铺） ===== */
@@ -208,14 +208,14 @@ function buildHtml(input: PdfInput): string {
       font-family: "Noto Serif SC", serif;
       font-size: 38px; font-weight: 700;
       letter-spacing: 0.18em;
-      color: rgba(184, 68, 60, 0.06);
+      color: rgba(96, 75, 255, 0.06);
       white-space: nowrap; user-select: none;
     }
     .brand-corner {
       position: fixed; right: 12mm; bottom: 8mm;
       font-family: ui-monospace, monospace;
       font-size: 9px; letter-spacing: 0.2em;
-      color: rgba(102, 89, 76, 0.55);
+      color: rgba(84, 84, 97, 0.55);
       pointer-events: none; z-index: 9999;
     }
 
@@ -235,11 +235,11 @@ function buildHtml(input: PdfInput): string {
     .cover-card {
       width: 100%;
       aspect-ratio: 3 / 4;
-      border: 1px solid rgba(102,89,76,0.16);
+      border: 1px solid rgba(84,84,97,0.16);
       border-radius: 14px;
       overflow: hidden;
-      background: linear-gradient(135deg, rgba(102,89,76,0.08) 0%, rgba(184,68,60,0.05) 100%);
-      box-shadow: 0 6px 18px rgba(102,89,76,0.08);
+      background: linear-gradient(135deg, rgba(84,84,97,0.08) 0%, rgba(96,75,255,0.05) 100%);
+      box-shadow: 0 6px 18px rgba(84,84,97,0.08);
     }
     .cover-card img {
       width: 100%; height: 100%;
@@ -249,34 +249,34 @@ function buildHtml(input: PdfInput): string {
     /* Hero 区（对齐 Report.tsx panel-paper） */
     .hero {
       padding: 32px 36px;
-      border-bottom: 1px solid rgba(102,89,76,0.10);
+      border-bottom: 1px solid rgba(84,84,97,0.10);
       margin-bottom: 24px;
     }
     .hero-eyebrow {
       font-family: ui-monospace, monospace;
       font-size: 10px; letter-spacing: 0.2em;
-      color: #8B7B6A; text-transform: uppercase;
+      color: #71717e; text-transform: uppercase;
       margin-bottom: 12px;
     }
     .hero-title {
       font-size: 38px; font-weight: 700;
       letter-spacing: -0.02em; line-height: 1.1;
-      margin: 0 0 10px 0; color: #1C1815;
+      margin: 0 0 10px 0; color: #101015;
     }
     .hero-subtitle {
       font-family: "Noto Serif SC", serif;
-      font-size: 20px; color: #B8443C;
+      font-size: 20px; color: #604bff;
       margin-bottom: 6px;
     }
     .hero-tags {
       font-family: ui-monospace, monospace;
-      font-size: 11px; color: #8B7B6A;
+      font-size: 11px; color: #71717e;
       letter-spacing: 0.06em;
       margin-bottom: 10px;
     }
     .hero-desc {
       font-family: -apple-system, "PingFang SC", sans-serif;
-      font-size: 13px; color: #66594C;
+      font-size: 13px; color: #545461;
       line-height: 1.8;
     }
 
@@ -286,9 +286,9 @@ function buildHtml(input: PdfInput): string {
       width: 100%;
       padding: 22px 26px;
       border-radius: 22px;
-      background: linear-gradient(160deg, rgba(255,255,255,0.94) 0%, rgba(255,250,246,0.78) 100%);
-      border: 1px solid #B8443C22;
-      box-shadow: 0 12px 32px rgba(102,89,76,0.08), 0 1px 0 rgba(255,255,255,0.6) inset;
+      background: linear-gradient(160deg, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0.78) 100%);
+      border: 1px solid #604bff22;
+      box-shadow: 0 12px 32px rgba(84,84,97,0.08), 0 1px 0 rgba(255,255,255,0.6) inset;
       overflow: hidden;
       display: flex; align-items: center; justify-content: space-between;
       gap: 24px;
@@ -307,7 +307,7 @@ function buildHtml(input: PdfInput): string {
     .score-card-label {
       font-family: ui-monospace, monospace;
       font-size: 11px; text-transform: uppercase;
-      color: #8B7B6A; letter-spacing: 0.18em;
+      color: #71717e; letter-spacing: 0.18em;
       font-weight: 600; margin-bottom: 8px;
     }
     .score-card-main { display: flex; align-items: flex-end; gap: 6px; }
@@ -320,7 +320,7 @@ function buildHtml(input: PdfInput): string {
     .score-card-suffix {
       padding-bottom: 10px;
       font-family: -apple-system, "PingFang SC", sans-serif;
-      color: #A89A8A; font-size: 15px; font-weight: 500;
+      color: #767683; font-size: 15px; font-weight: 500;
       letter-spacing: 0.02em;
     }
     .score-card-right {
@@ -344,7 +344,7 @@ function buildHtml(input: PdfInput): string {
     }
     .grade-badge-sub {
       font-family: -apple-system, "PingFang SC", sans-serif;
-      font-size: 11px; color: #8B7B6A;
+      font-size: 11px; color: #71717e;
       letter-spacing: 0.04em;
     }
 
@@ -359,16 +359,16 @@ function buildHtml(input: PdfInput): string {
       padding: 14px 16px;
       border-radius: 14px;
       background: rgba(255,255,255,0.72);
-      border: 1px solid rgba(102,89,76,0.08);
+      border: 1px solid rgba(84,84,97,0.08);
     }
     .meta-card-label {
       font-family: -apple-system, "PingFang SC", sans-serif;
-      font-size: 11px; color: #8B7B6A;
+      font-size: 11px; color: #71717e;
       margin-bottom: 8px;
     }
     .meta-card-value {
       font-family: -apple-system, "PingFang SC", sans-serif;
-      font-size: 14px; color: #1C1815;
+      font-size: 14px; color: #101015;
       line-height: 1.6; word-break: break-word;
     }
 
@@ -376,42 +376,42 @@ function buildHtml(input: PdfInput): string {
     .report-body { padding: 2mm 0; position: relative; z-index: 1; }
     .report-body h1 {
       font-size: 22px; margin: 28px 0 14px;
-      padding-bottom: 8px; border-bottom: 1px solid #e3d7c5;
-      color: #1C1815; letter-spacing: -0.01em;
+      padding-bottom: 8px; border-bottom: 1px solid #e5e5eb;
+      color: #101015; letter-spacing: -0.01em;
     }
     .report-body h2 {
       font-size: 18px; margin: 24px 0 12px;
-      color: #B8443C; padding-left: 10px;
-      border-left: 3px solid #B8443C;
+      color: #604bff; padding-left: 10px;
+      border-left: 3px solid #604bff;
     }
     .report-body h3 {
       font-size: 16px; margin: 20px 0 10px;
-      color: #1C1815; font-weight: 700;
+      color: #101015; font-weight: 700;
     }
     .report-body p {
-      margin: 11px 0; text-align: justify; color: #2A2520;
+      margin: 11px 0; text-align: justify; color: #17171d;
     }
     .report-body ul, .report-body ol {
       padding-left: 24px; margin: 11px 0;
     }
-    .report-body li { margin: 6px 0; color: #2A2520; }
+    .report-body li { margin: 6px 0; color: #17171d; }
     .report-body blockquote {
-      border-left: 3px solid #B8443C;
+      border-left: 3px solid #604bff;
       padding: 10px 16px; margin: 14px 0;
-      background: rgba(184,68,60,0.04);
-      color: #66594C; font-style: italic;
+      background: rgba(96,75,255,0.04);
+      color: #545461; font-style: italic;
       border-radius: 0 6px 6px 0;
     }
     .report-body code {
       font-family: ui-monospace, monospace;
       font-size: 12.5px; padding: 2px 6px;
-      background: rgba(102,89,76,0.08); border-radius: 3px;
+      background: rgba(84,84,97,0.08); border-radius: 3px;
     }
     .report-body pre {
-      background: #f7f2e8; padding: 14px 16px;
+      background: #f7f7f9; padding: 14px 16px;
       border-radius: 8px; overflow-x: auto;
       font-size: 12.5px; line-height: 1.55;
-      border: 1px solid #ede2cd;
+      border: 1px solid #e6e6ed;
     }
     .report-body pre code { background: transparent; padding: 0; }
     .report-body table {
@@ -420,22 +420,22 @@ function buildHtml(input: PdfInput): string {
       border-radius: 6px; overflow: hidden;
     }
     .report-body th, .report-body td {
-      border: 1px solid #e3d7c5; padding: 8px 12px; text-align: left;
+      border: 1px solid #e5e5eb; padding: 8px 12px; text-align: left;
     }
     .report-body th {
-      background: rgba(184,68,60,0.08);
-      font-weight: 700; color: #1C1815;
+      background: rgba(96,75,255,0.08);
+      font-weight: 700; color: #101015;
     }
     .report-body tr:nth-child(even) td {
-      background: rgba(102,89,76,0.03);
+      background: rgba(84,84,97,0.03);
     }
-    .report-body strong { color: #1C1815; font-weight: 700; }
+    .report-body strong { color: #101015; font-weight: 700; }
     .report-body a {
-      color: #B8443C; text-decoration: none;
-      border-bottom: 1px dashed #B8443C;
+      color: #604bff; text-decoration: none;
+      border-bottom: 1px dashed #604bff;
     }
     .report-body hr {
-      border: none; border-top: 1px dashed #e3d7c5; margin: 24px 0;
+      border: none; border-top: 1px dashed #e5e5eb; margin: 24px 0;
     }
 
     /* 免责声明页脚（对齐 Report.tsx 底部） */
@@ -444,13 +444,13 @@ function buildHtml(input: PdfInput): string {
       padding: 16px 20px;
       border-radius: 16px;
       text-align: center;
-      border: 1px solid rgba(184,68,60,0.14);
-      background: rgba(184,68,60,0.04);
+      border: 1px solid rgba(96,75,255,0.14);
+      background: rgba(96,75,255,0.04);
     }
     .disclaimer p {
       font-family: "Noto Serif SC", serif;
       font-style: italic;
-      color: #B8443C; font-size: 14px;
+      color: #604bff; font-size: 14px;
       margin: 0;
     }
 
@@ -464,10 +464,10 @@ function buildHtml(input: PdfInput): string {
 <body>
   <div class="watermark-layer" aria-hidden="true">
     ${Array.from({ length: 8 })
-      .map(() => '<div class="watermark-cell"><span>唯元剧创</span></div>')
+      .map(() => '<div class="watermark-cell"><span>WeiTV</span></div>')
       .join('')}
   </div>
-  <div class="brand-corner">唯元剧创 · WEIYUAN</div>
+  <div class="brand-corner">WeiTV 唯元剧创智能体</div>
 
   <section class="hero">
     <div class="hero-row ${coverUrl ? '' : 'no-cover'}">

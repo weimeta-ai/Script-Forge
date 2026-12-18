@@ -83,14 +83,14 @@ const MODES: { key: Mode; label: string }[] = [
 
 // === 样式常量（避免重复构造对象） ===
 const cardCinemaStyle: CSSProperties = {
-	border: '1px solid rgba(230,74,25,0.2)',
+	border: '1px solid rgba(96,75,255,0.2)',
 	background:
-		'radial-gradient(80% 60% at 20% 0%, rgba(255,122,77,0.1) 0%, transparent 70%), rgba(255,252,247,0.92)',
-	boxShadow: '0 4px 20px rgba(102,89,76,0.06)'
+		'rgba(255,255,255,0.92)',
+	boxShadow: '0 4px 20px rgba(84,84,97,0.06)'
 }
 
 const tabActiveStyle: CSSProperties = {
-	color: '#F7F2E8',
+	color: '#f7f7f9',
 	background: 'var(--color-primary)',
 	border: '1px solid var(--color-primary)',
 	cursor: 'pointer'
@@ -98,8 +98,8 @@ const tabActiveStyle: CSSProperties = {
 
 const tabInactiveStyle: CSSProperties = {
 	color: 'var(--color-text-muted)',
-	background: 'rgba(102,89,76,0.06)',
-	border: '1px solid rgba(102,89,76,0.1)',
+	background: 'rgba(84,84,97,0.06)',
+	border: '1px solid rgba(84,84,97,0.1)',
 	cursor: 'pointer'
 }
 
@@ -745,11 +745,11 @@ export default function UploadPage() {
 									...dropzoneBaseStyle,
 									minHeight: '320px',
 									border: drag
-										? '1px solid rgba(184,68,60,0.35)'
-										: '1px dashed rgba(102,89,76,0.22)',
+										? '1px solid rgba(96,75,255,0.35)'
+										: '1px dashed rgba(84,84,97,0.22)',
 									background: drag
-										? 'rgba(184,68,60,0.05)'
-										: 'rgba(255,252,247,0.78)',
+										? 'rgba(96,75,255,0.05)'
+										: 'rgba(255,255,255,0.78)',
 									cursor: 'pointer'
 								}}
 								onDragOver={(e) => {
@@ -793,7 +793,7 @@ export default function UploadPage() {
 											display: 'flex',
 											alignItems: 'center',
 											justifyContent: 'center',
-											background: 'rgba(184,68,60,0.08)',
+											background: 'rgba(96,75,255,0.08)',
 											marginBottom: '20px'
 										}}
 									>
@@ -845,7 +845,7 @@ export default function UploadPage() {
 												style={{
 													color: 'var(--color-text-subtle)',
 													background:
-														'rgba(102,89,76,0.05)'
+														'rgba(84,84,97,0.05)'
 												}}
 											>
 												单文件 ≤ 20MB
@@ -920,11 +920,11 @@ export default function UploadPage() {
 										flex: 1,
 										minHeight: '200px',
 										border: batchDrag
-											? '1px solid rgba(184,68,60,0.35)'
-											: '1px dashed rgba(102,89,76,0.22)',
+											? '1px solid rgba(96,75,255,0.35)'
+											: '1px dashed rgba(84,84,97,0.22)',
 										background: batchDrag
-											? 'rgba(184,68,60,0.05)'
-											: 'rgba(255,252,247,0.78)',
+											? 'rgba(96,75,255,0.05)'
+											: 'rgba(255,255,255,0.78)',
 										cursor: batchRunning
 											? 'not-allowed'
 											: 'pointer',
@@ -988,7 +988,7 @@ export default function UploadPage() {
 												alignItems: 'center',
 												justifyContent: 'center',
 												background:
-													'rgba(184,68,60,0.08)',
+													'rgba(96,75,255,0.08)',
 												marginBottom: '16px'
 											}}
 										>
@@ -1299,8 +1299,8 @@ function ErrorMsg({ text, className }: { text: string; className?: string }) {
 			}`}
 			style={{
 				color: 'var(--color-primary)',
-				background: 'rgba(184,68,60,0.08)',
-				border: '1px solid rgba(184,68,60,0.18)'
+				background: 'rgba(96,75,255,0.08)',
+				border: '1px solid rgba(96,75,255,0.18)'
 			}}
 		>
 			{text}
@@ -1356,11 +1356,11 @@ export const BatchRow = memo(function BatchRow({
 			style={{
 				padding: '10px 14px',
 				borderRadius: '12px',
-				background: 'rgba(255,252,247,0.82)',
+				background: 'rgba(255,255,255,0.82)',
 				border:
 					item.status === 'error'
-						? '1px solid rgba(184,68,60,0.24)'
-						: '1px solid rgba(102,89,76,0.1)'
+						? '1px solid rgba(96,75,255,0.24)'
+						: '1px solid rgba(84,84,97,0.1)'
 			}}
 		>
 			<div className="grid items-center gap-[12px] grid-cols-[28px_minmax(0,1fr)_28px] sm:grid-cols-[28px_minmax(0,1fr)_88px_92px_28px]">
@@ -1457,8 +1457,8 @@ function InfoBlock({
 			style={{
 				padding: '16px',
 				background:
-					'linear-gradient(135deg, rgba(184,68,60,0.06) 0%, rgba(255,255,255,0.78) 100%)',
-				border: '1px solid rgba(184,68,60,0.18)'
+					'linear-gradient(135deg, rgba(96,75,255,0.06) 0%, rgba(255,255,255,0.78) 100%)',
+				border: '1px solid rgba(96,75,255,0.18)'
 			}}
 		>
 			<div
@@ -1476,7 +1476,7 @@ function InfoBlock({
 						width: 22,
 						height: 22,
 						borderRadius: 6,
-						background: 'rgba(184,68,60,0.12)'
+						background: 'rgba(96,75,255,0.12)'
 					}}
 				>
 					{icon}
@@ -1503,7 +1503,7 @@ function ChecklistItem({ text }: { text: string }) {
 				padding: '12px 14px',
 				borderRadius: '12px',
 				background: 'rgba(255,255,255,0.72)',
-				border: '1px solid rgba(102,89,76,0.08)'
+				border: '1px solid rgba(84,84,97,0.08)'
 			}}
 		>
 			<span

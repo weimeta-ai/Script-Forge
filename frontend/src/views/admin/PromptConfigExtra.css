@@ -7,7 +7,7 @@
 	display: flex;
 	gap: 8px;
 	padding: 6px;
-	background-color: rgb(245 239 226 / 60%);
+	background-color: rgb(243 243 247 / 60%);
 	border: 1px solid var(--color-border);
 	border-radius: 12px;
 	margin-bottom: 20px;
@@ -39,8 +39,8 @@
 .prompt-tab-active {
 	background-color: rgb(255 255 255 / 80%);
 	color: var(--color-primary);
-	border-color: rgb(230 74 25 / 30%);
-	box-shadow: 0 2px 8px -2px rgb(60 40 20 / 10%);
+	border-color: rgb(96 75 255 / 30%);
+	box-shadow: 0 2px 8px -2px rgb(32 32 44 / 10%);
 }
 
 .prompt-tab-label {
@@ -52,7 +52,7 @@
 	width: 100%;
 	border-radius: 8px;
 	border: 1px solid var(--color-border);
-	background-color: rgb(245 239 226 / 60%);
+	background-color: rgb(243 243 247 / 60%);
 	padding: 12px 14px;
 	color: var(--color-text);
 	font-family: var(--font-mono);
@@ -65,8 +65,8 @@
 
 .prompt-textarea:focus {
 	outline: none;
-	border-color: rgb(230 74 25 / 60%);
-	box-shadow: 0 0 0 3px rgb(230 74 25 / 15%);
+	border-color: rgb(96 75 255 / 60%);
+	box-shadow: 0 0 0 3px rgb(96 75 255 / 15%);
 }
 
 .prompt-textarea::placeholder {
@@ -74,7 +74,7 @@
 }
 
 .prompt-textarea-readonly {
-	background-color: rgb(60 40 20 / 4%);
+	background-color: rgb(32 32 44 / 4%);
 	color: var(--color-text-muted);
 	cursor: default;
 }
@@ -94,7 +94,7 @@
 	padding: 12px 14px;
 	border-radius: 8px;
 	border: 1px solid var(--color-border);
-	background-color: rgb(245 239 226 / 50%);
+	background-color: rgb(243 243 247 / 50%);
 	flex-wrap: wrap;
 }
 
@@ -114,13 +114,13 @@
 	letter-spacing: var(--ls-wide-xs);
 	padding: 3px 8px;
 	border-radius: 4px;
-	background-color: rgb(60 40 20 / 6%);
+	background-color: rgb(32 32 44 / 6%);
 	color: var(--color-text-muted);
 	flex-shrink: 0;
 }
 
 .prompt-version-current {
-	background-color: rgb(230 74 25 / 12%);
+	background-color: rgb(96 75 255 / 12%);
 	color: var(--color-primary);
 }
 
@@ -175,13 +175,13 @@
 }
 
 .prompt-action-view:hover:not(:disabled) {
-	border-color: rgb(230 74 25 / 50%);
+	border-color: rgb(96 75 255 / 50%);
 	color: var(--color-primary);
 }
 
 .prompt-action-rollback:hover:not(:disabled) {
-	border-color: rgb(230 74 25 / 60%);
-	background-color: rgb(230 74 25 / 6%);
+	border-color: rgb(96 75 255 / 60%);
+	background-color: rgb(96 75 255 / 6%);
 	color: var(--color-primary);
 }
 
@@ -256,7 +256,7 @@
 
 .prompt-viewer-close:hover {
 	color: var(--color-primary);
-	border-color: rgb(230 74 25 / 50%);
+	border-color: rgb(96 75 255 / 50%);
 }
 
 .prompt-viewer-body {

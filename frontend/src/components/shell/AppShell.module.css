@@ -45,7 +45,7 @@
 	position: fixed;
 	inset: 0;
 	z-index: 15;
-	background-color: rgb(60 40 20 / 40%);
+	background-color: rgb(32 32 44 / 40%);
 	backdrop-filter: blur(4px);
 }
 
@@ -62,7 +62,7 @@
 	height: 36px;
 	border-radius: 8px;
 	border: 1px solid var(--color-border);
-	background-color: rgb(255 252 246 / 90%);
+	background-color: rgb(255 255 255 / 90%);
 	backdrop-filter: blur(8px);
 	color: var(--color-text);
 	cursor: pointer;

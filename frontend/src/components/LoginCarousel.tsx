@@ -68,7 +68,7 @@ export function LoginCarousel({ banners }: Props) {
 				className="absolute inset-0"
 				style={{
 					background:
-						'linear-gradient(180deg, transparent 55%, rgba(28,24,21,0.22) 100%)',
+						'linear-gradient(180deg, transparent 55%, rgba(16,16,21,0.22) 100%)',
 					pointerEvents: 'none',
 				}}
 			/>

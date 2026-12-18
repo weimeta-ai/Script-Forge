@@ -57,12 +57,12 @@
 }
 
 .titleGradient {
-	background-image: linear-gradient(135deg, #ff7a4d 0%, #e64a19 50%, #b3340f 100%);
+	background-image: linear-gradient(135deg, #6854ff 0%, #604bff 50%, #4934de 100%);
 	background-clip: text;
 	color: transparent;
 	text-shadow:
-		0 0 60px rgb(230 74 25 / 25%),
-		0 0 16px rgb(230 74 25 / 15%);
+		0 0 60px rgb(96 75 255 / 25%),
+		0 0 16px rgb(96 75 255 / 15%);
 }
 
 .subtitle {
@@ -84,7 +84,7 @@
 .line {
 	flex: 1;
 	height: 1px;
-	background: linear-gradient(to right, transparent, rgb(230 74 25 / 30%), transparent);
+	background: linear-gradient(to right, transparent, rgb(96 75 255 / 30%), transparent);
 	max-width: 120px;
 }
 
