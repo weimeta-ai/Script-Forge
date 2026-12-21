@@ -40,7 +40,7 @@ export default function Login() {
 	return (
 		<AuthLayout>
 			<AuthFormCard
-				eyebrow="唯元剧创智能体"
+				eyebrow="唯元剧创 · 剧本评估"
 				title="欢迎回来"
 				subtitle="今天我们做点什么？"
 			>

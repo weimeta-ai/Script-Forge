@@ -35,10 +35,10 @@ export function ThemeSwitch({ compact = false }: { compact?: boolean }) {
 export function BrandMark({ width, compact = false }: { width: number; compact?: boolean }) {
 	return (
 		<span className={compact ? 'brand-frame brand-symbol' : 'brand-frame'}
-			style={{ width }} role="img" aria-label="WeiScript" title="WeiScript 唯元剧创智能体">
-			{compact ? <i /> : <>
-				<img className="brand-light" src="/weiscript-dark.svg" alt="" />
-				<img className="brand-dark" src="/weiscript.svg" alt="" />
+			style={{ width }} role="img" aria-label="WeiTV" title="WeiTV 唯元剧创智能体">
+			{compact ? <img src="/favicon.svg" alt="" /> : <>
+				<img className="brand-light" src="/weitv-wordmark-dark.svg" alt="" />
+				<img className="brand-dark" src="/weitv-wordmark-ink.svg" alt="" />
 			</>}
 		</span>
 	);

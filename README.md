@@ -1,12 +1,12 @@
-![WeiScript 唯元剧创智能体｜这部剧本，值得拍吗？](docs/images/weiscript-hero.jpg)
+![WeiTV 唯元剧创智能体｜这部剧本，值得拍吗？](docs/images/weitv-hero.jpg)
 
 <p align="center">
   <a href="#start">快速开始</a>　 ·　 <a href="#tour">产品演示</a>　 ·　 <a href="#guide">使用指南</a>　 ·　 <a href="#criteria">自定义评估</a>　 ·　 <a href="DEPLOY.md">部署文档</a>
 </p>
 
-# WeiScript 唯元剧创智能体
+# WeiTV 唯元剧创 · 开源剧本评估
 
-**把剧本带进选题会之前，先看一遍故事的优势、风险和修改方向。** WeiScript 是 WEIMETA 开源的 AI 剧本评估工作台，支持短剧、漫剧与竖屏剧。内容团队可以用自己的模型和评审标准，生成结构化报告，导出 PDF 供编剧、制片和审片人讨论。
+**把剧本带进选题会之前，先看一遍故事的优势、风险和修改方向。** WeiTV 的剧本评估工作台由 WEIMETA 开源，支持短剧、漫剧与竖屏剧。内容团队可以用自己的模型和评审标准，生成结构化报告，导出 PDF 供编剧、制片和审片人讨论。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/03-report-dark.png">
@@ -29,20 +29,20 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/02-analysis-progress-dark.png">
-  <img src="docs/images/02-analysis-progress.png" alt="WeiScript 八节点分析进度">
+  <img src="docs/images/02-analysis-progress.png" alt="WeiTV 八节点分析进度">
 </picture>
 
 <details>
 <summary><strong>登录与导入剧本</strong>　查看工作台界面</summary>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/weiscript-login-dark.png">
-  <img src="docs/images/weiscript-login.png" alt="WeiScript 登录页">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/weitv-login-dark.png">
+  <img src="docs/images/weitv-login.png" alt="WeiTV 登录页">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/weiscript-upload-dark.png">
-  <img src="docs/images/weiscript-upload.png" alt="WeiScript 导入剧本">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/weitv-upload-dark.png">
+  <img src="docs/images/weitv-upload.png" alt="WeiTV 导入剧本">
 </picture>
 
 </details>
@@ -50,14 +50,14 @@
 <details>
 <summary><strong>阅读报告与封面操作</strong>　观看演示</summary>
 
-![WeiScript 报告阅读与封面入口](docs/images/demo-report.gif)
+![WeiTV 报告阅读与封面入口](docs/images/demo-report.gif)
 
 </details>
 
 <details>
 <summary><strong>管理端模型配置</strong>　查看分析模式切换</summary>
 
-![WeiScript 模型配置与分析模式切换](docs/images/demo-llm.gif)
+![WeiTV 模型配置与分析模式切换](docs/images/demo-llm.gif)
 
 </details>
 
@@ -85,7 +85,7 @@
 <details>
 <summary>展开四步图解、首次配置建议与常见问题</summary>
 
-本指南面向第一次接触 WeiScript 的内容人员、审片人员和项目成员，目标是用最短路径完成一次完整的「导入剧本 → AI 分析 → 查看报告 → 导出结果」。
+本指南面向第一次接触 WeiTV 的内容人员、审片人员和项目成员，目标是用最短路径完成一次完整的「导入剧本 → AI 分析 → 查看报告 → 导出结果」。
 
 > 开源部署环境的访问地址、账号和模型配置由部署管理员提供。普通用户默认不开放自主注册。
 
@@ -106,8 +106,8 @@
 打开管理员提供的系统地址，输入账号和密码进入工作台。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/weiscript-login-dark.png">
-  <img src="docs/images/guide-01-login.png" alt="WeiScript 登录工作台">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/weitv-login-dark.png">
+  <img src="docs/images/guide-01-login.png" alt="WeiTV 登录工作台">
 </picture>
 
 如果使用首次初始化的管理员账号，请登录后立即修改默认密码。默认账号仅用于本地首次体验，不应直接用于公网部署。
@@ -117,8 +117,8 @@
 进入「导入剧本」页面后，先填写剧本名称，再上传剧本文件或直接粘贴文本。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/weiscript-upload-dark.png">
-  <img src="docs/images/guide-02-upload.png" alt="WeiScript 导入剧本">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/weitv-upload-dark.png">
+  <img src="docs/images/guide-02-upload.png" alt="WeiTV 导入剧本">
 </picture>
 
 建议尽量保留剧名、人物、场景、对白、章节或集数等原始结构。结构越完整，模型越容易理解剧情关系。
@@ -131,7 +131,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/02-analysis-progress-dark.png">
-  <img src="docs/images/guide-03-analysis.png" alt="WeiScript 分析过程记录">
+  <img src="docs/images/guide-03-analysis.png" alt="WeiTV 分析过程记录">
 </picture>
 
 页面按八个节点展示分析结果；实际执行顺序由所选分析模式决定：
@@ -160,7 +160,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/guide-04-report-dark.png">
-  <img src="docs/images/guide-04-report.png" alt="WeiScript 报告正文与目录">
+  <img src="docs/images/guide-04-report.png" alt="WeiTV 报告正文与目录">
 </picture>
 
 需要留档时，可使用页面提供的 PDF 导出功能；批量导出支持将多个 PDF 打包为 ZIP。
@@ -368,7 +368,7 @@ TXT/Markdown  实时进度        历史记录        封面（需配置 OSS）
 ### 00 ｜ System Prompt
 
 ```Plain Text
-你是“WeiScript 唯元剧创智能体”中的剧本商业潜力分析助手，负责对短剧、漫剧与竖屏剧剧本进行结构化内容评估。
+你是“WeiTV 唯元剧创智能体”中的剧本商业潜力分析助手，负责对短剧、漫剧与竖屏剧剧本进行结构化内容评估。
 
 工作原则：
 1. 所有事实描述必须来自输入剧本或用户明确提供的项目背景。

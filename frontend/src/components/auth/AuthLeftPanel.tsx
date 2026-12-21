@@ -74,7 +74,7 @@ export function AuthLeftPanel() {
 								}}
 							/>
 							<div className="absolute bottom-[8%] left-[7%] text-white">
-								<div className="mb-5 text-xs tracking-[0.22em] text-white/80">WEISCRIPT　/　剧本选读　01</div>
+								<div className="mb-5 text-xs tracking-[0.22em] text-white/80">WeiTV　/　剧本选读　01</div>
 								<div style={{fontFamily:'Songti SC, STSong, serif',fontSize:'clamp(32px,4vw,64px)',fontWeight:600,letterSpacing:'.08em'}}>末班来信</div>
 								<p className="mt-3 mr-5 text-base text-white/85">末班车上，她捡到一封来自明天的信。</p>
 							</div>

@@ -237,7 +237,7 @@ export default function ReportPage() {
 							}} />
 						) : (
 							<div className="review-jacket">
-								<span>WEISCRIPT</span>
+								<span>WeiTV</span>
 								<strong>{displayTitle}</strong>
 							</div>
 						)}

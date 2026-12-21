@@ -134,8 +134,8 @@ export function AppShell({
 				>
 					<Menu strokeWidth={2} />
 				</button>
-				<BrandMark width={132} />
-				<span>唯元剧创智能体</span>
+				<BrandMark width={94} />
+				<span>剧本评估</span>
 				<ThemeSwitch compact />
 			</div>
 

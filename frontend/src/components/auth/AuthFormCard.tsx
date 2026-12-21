@@ -33,7 +33,7 @@ export function AuthFormCard({ eyebrow, title, subtitle, children }: AuthFormCar
 			<div className="mx-auto flex w-full max-w-[380px] flex-col">
 				{/* 头部：Logo + 标题 */}
 				<div className="mb-9 text-center">
-					<div className="mb-3 flex justify-center"><BrandMark width={216} /></div>
+					<div className="mb-3 flex justify-center"><BrandMark width={166} /></div>
 					<div className="mb-10 text-sm font-semibold tracking-wider">{eyebrow}</div>
 					<h2
 						className="font-serif text-[30px] font-bold"
@@ -64,7 +64,7 @@ export function AuthFormCard({ eyebrow, title, subtitle, children }: AuthFormCar
 						borderTop: '1px solid var(--color-border)',
 					}}
 				>
-					<span>© WeiScript 唯元剧创智能体</span>
+					<span>© WeiTV 唯元剧创智能体</span>
 					<div className="flex gap-3">
 						<span style={{ opacity: 0.6 }}>隐私</span>
 						<span style={{ opacity: 0.6 }}>条款</span>

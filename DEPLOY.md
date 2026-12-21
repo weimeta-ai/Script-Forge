@@ -1,4 +1,4 @@
-# WeiScript 唯元剧创智能体 · 部署指南（生产环境）
+# WeiTV 唯元剧创智能体 · 部署指南（生产环境）
 
 > 适用于 Ubuntu 20.04+ / Debian 11+ 服务器，采用 **Docker Compose 一体化部署** + **Nginx 反向代理** + **Let's Encrypt HTTPS**。
 

@@ -4,7 +4,7 @@ export type Theme = 'light' | 'dark' | 'system';
 
 const system = window.matchMedia('(prefers-color-scheme: dark)');
 const root = document.documentElement;
-const key = 'weiscript-theme';
+const key = 'weitv-theme';
 
 function preference(value?: string | null): Theme {
 	return value === 'dark' || value === 'light' ? value : 'system';

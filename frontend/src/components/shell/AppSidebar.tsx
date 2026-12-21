@@ -76,8 +76,8 @@ export function AppSidebar({
 					<BrandMark compact width={34} />
 				) : (
 					<div className={styles.brandText}>
-						<BrandMark width={166} />
-						<span className={styles.brandName}>唯元剧创智能体</span>
+						<BrandMark width={124} />
+						<span className={styles.brandName}>剧本评估</span>
 					</div>
 				)}
 			</div>
